@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Konten Instagram · TWA Gunung Pancar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#463C36; --ivory:#F4EFE6; --green:#3F5A36; --moss:#8AA07B;
+  --gold:#C8A24B; --card:#FFFFFF; --cream:#FBF8F2; --line:#E4DDD0;
+  --text:#463C36; --muted:#8A8178;
+  --win:#3F7D4E; --avg:#C8912B; --under:#B4553F; --imm:#9A9186; --nm:#5E7789; --partial:#7A6394;
+  --shadow:0 2px 10px rgba(70,60,54,.08); --shadow-lg:0 8px 30px rgba(70,60,54,.16);
+  --radius:14px; --radius-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--ivory);color:var(--text);line-height:1.55;font-size:14px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;line-height:1.2;color:var(--brown)}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.nowrap{white-space:nowrap}
+
+/* skip link */
+.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* header */
+header.top{background:var(--brown);color:var(--ivory);padding:22px 0 26px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.brandblock .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+.brandblock h1{color:#fff;font-size:26px;margin-bottom:4px}
+.brandblock .acct{color:var(--moss);font-size:14px}
+.metaline{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:14px;font-size:12.5px;color:#D8CFBF}
+.metaline b{color:#fff;font-weight:600}
+.headbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:99px;letter-spacing:.3px}
+.badge.snap{background:rgba(200,162,75,.18);color:var(--gold);border:1px solid rgba(200,162,75,.4)}
+.badge.part{background:rgba(122,99,148,.22);color:#C9B8DE;border:1px solid rgba(122,99,148,.5)}
+.btn{background:var(--green);color:#fff;font-weight:600;font-size:12.5px;padding:9px 15px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.btn:hover{background:#345029}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* layout */
+main{padding:26px 0 80px}
+section.panel{background:transparent;margin-bottom:34px;scroll-margin-top:20px}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.panel-head h2{font-size:20px}
+.panel-head .sub{font-size:12.5px;color:var(--muted)}
+.sectlabel{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px}
+
+/* filters */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:28px}
+.filters-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.filters-top h2{font-size:15px}
+.fcount{font-size:12.5px;color:var(--green);font-weight:600;background:rgba(63,90,54,.09);padding:5px 12px;border-radius:99px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.field select,.field input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--cream);
+  font-family:inherit;font-size:13px;color:var(--text)}
+.field select:focus,.field input:focus{outline:2px solid var(--moss);outline-offset:0;border-color:var(--moss)}
+.filter-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn.reset{background:var(--brown)}
+.btn.reset:hover{background:#5a4e45}
+
+/* summary cards */
+.kpigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);position:relative}
+.kpi .k-label{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;line-height:1.3}
+.kpi .k-val{font-size:30px;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--green);line-height:1}
+.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.kpi.accent-brown .k-val{color:var(--brown)}
+.kpi.accent-gold .k-val{color:var(--gold)}
+.kpi.accent-win .k-val{color:var(--win)}
+.kpi.accent-under .k-val{color:var(--under)}
+
+/* cards / generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.chart-box h3{font-size:14px;margin-bottom:4px}
+.chart-box .chint{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.chart-canvas-wrap{position:relative;height:300px}
+
+/* insights */
+.insight{background:var(--card);border:1px solid var(--line);border-left:none;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.insight .ins-top{display:flex;align-items:center;gap:9px}
+.ins-num{width:30px;height:30px;flex:none;border-radius:8px;background:var(--green);color:#fff;font-family:'Helvetica Neue',Arial;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.insight h4{font-size:14.5px}
+.insight .fact{font-size:13px}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;letter-spacing:.3px}
+.tag.fact{background:rgba(63,90,54,.1);color:var(--green)}
+.tag.interp{background:rgba(200,145,43,.14);color:#9a6c1a}
+.tag.hyp{background:rgba(94,119,137,.14);color:var(--nm)}
+.tag.conf{background:rgba(70,60,54,.08);color:var(--muted)}
+.ins-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:2px}
+
+/* status pills */
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:99px;background:currentColor}
+.st.Winner{background:rgba(63,125,78,.13);color:var(--win)}
+.st.Average{background:rgba(200,145,43,.15);color:var(--avg)}
+.st.Underperformer{background:rgba(180,85,63,.14);color:var(--under)}
+.st.Insufficient{background:rgba(154,145,134,.16);color:var(--imm)}
+.st.Not{background:rgba(94,119,137,.14);color:var(--nm)}
+.st.Partial{background:rgba(122,99,148,.16);color:var(--partial)}
+.st.Excluded{background:rgba(154,145,134,.16);color:var(--imm)}
+
+/* tables */
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+thead th{background:var(--green);color:#fff;font-weight:600;text-align:left;padding:10px 12px;white-space:nowrap;position:sticky;top:0;z-index:5;font-size:11.5px}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--cream)}
+tbody tr{cursor:pointer}
+.rank-badge{width:26px;height:26px;border-radius:7px;background:var(--brown);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.rank-badge.top3{background:var(--gold)}
+.cap-cell{max-width:260px;min-width:180px;white-space:normal;line-height:1.35}
+.thumbchip{width:30px;height:30px;border-radius:6px;background:var(--moss);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.openbtn{font-size:11px;font-weight:600;color:var(--green);border:1px solid var(--line);padding:4px 10px;border-radius:7px;background:var(--cream);white-space:nowrap}
+.openbtn:hover{background:var(--green);color:#fff;text-decoration:none}
+.openbtn[aria-disabled="true"]{color:var(--muted);cursor:not-allowed;opacity:.6}
+
+/* top content report */
+.report-shell{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(251,248,242,.92));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.report-note{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--brown),#5B4C42);border:1px solid rgba(200,162,75,.62);border-left:5px solid var(--gold);border-radius:12px;padding:15px 17px;color:#F4EFE6;margin-bottom:24px;box-shadow:0 8px 22px rgba(70,60,54,.18)}
+.report-note-icon{width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--brown);font-weight:800;font-size:18px}
+.report-note strong{display:block;color:#fff;font-size:14px;margin-bottom:3px}
+.report-note p{font-size:11.8px;line-height:1.55;color:#DDD3C4}
+.report-block{padding:3px 0 30px}
+.report-block+.report-block{border-top:1px solid var(--line);padding-top:28px}
+.report-title{display:flex;align-items:flex-start;gap:13px;margin-bottom:14px}
+.report-index{width:34px;height:34px;flex:none;border-radius:9px;background:var(--brown);color:var(--gold);font:700 13px/34px 'Helvetica Neue',Arial,sans-serif;text-align:center}
+.report-title h3{font-size:17px;margin-bottom:3px}
+.report-title p{font-size:12px;color:var(--muted)}
+.report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.report-kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.report-kpi b{display:block;font:700 22px/1.1 'Helvetica Neue',Arial,sans-serif;color:var(--green);margin-bottom:4px}
+.report-kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.report-block tbody tr{cursor:default}
+.report-block .cap-cell{max-width:390px;min-width:240px}
+.report-source{font-size:11.5px;color:var(--muted);margin-top:9px}
+.ugc-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px;align-items:start}
+.ugc-trend{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.ugc-trend h4{font-size:13px;margin-bottom:4px}
+.ugc-trend .trend-sub{font-size:11px;color:var(--muted);margin-bottom:13px}
+.trend-row{display:grid;grid-template-columns:64px 1fr 48px;gap:8px;align-items:center;margin:9px 0;font-size:11.5px}
+.trend-track{height:9px;background:var(--cream);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.trend-fill{display:block;height:100%;border-radius:99px;background:var(--green)}
+.trend-fill.er{background:var(--gold)}
+.ugc-findings{display:grid;gap:8px;margin-top:14px}
+.ugc-finding{background:var(--cream);border-left:3px solid var(--moss);border-radius:7px;padding:9px 11px;font-size:11.5px;line-height:1.5}
+.ugc-finding strong{color:var(--green)}
+.adhoc-note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+.adhoc-note a{font-weight:600}
+
+/* explorer controls */
+.exp-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.exp-controls input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-family:inherit;font-size:13px}
+.colvis{position:relative}
+.colvis-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:10px;z-index:30;width:220px;max-height:300px;overflow:auto;display:none}
+.colvis-menu.open{display:block}
+.colvis-menu label{display:flex;align-items:center;gap:8px;padding:4px 6px;font-size:12.5px;cursor:pointer;border-radius:6px}
+.colvis-menu label:hover{background:var(--cream)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12.5px}
+.pager button{border:1px solid var(--line);border-radius:7px;padding:6px 11px;background:var(--card);font-weight:600;color:var(--text)}
+.pager button:disabled{opacity:.4;cursor:default}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable::after{content:" \\2195";opacity:.5;font-size:10px}
+th.sortable.asc::after{content:" \\2191";opacity:1}
+th.sortable.desc::after{content:" \\2193";opacity:1}
+
+/* pattern panels */
+.pat-col h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.pat .pat-h{font-weight:600;font-size:13.5px;margin-bottom:4px;color:var(--brown)}
+.pat .pat-m{font-size:11.5px;color:var(--muted);margin-bottom:7px;display:flex;gap:12px;flex-wrap:wrap}
+.pat .pat-ex{display:flex;gap:6px;flex-wrap:wrap}
+.exlink{font-size:11px;background:var(--cream);border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--green)}
+
+/* data quality / methodology */
+.dq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.dq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow)}
+.dq h4{font-size:13px;margin-bottom:8px;color:var(--green)}
+.dq ul{list-style:none;font-size:12.5px}
+.dq li{padding:3px 0;display:flex;gap:8px;align-items:flex-start}
+.dq li::before{content:"•";color:var(--moss);font-weight:700}
+.avail::before{content:"✓" !important;color:var(--win) !important}
+.navail::before{content:"✕" !important;color:var(--under) !important}
+details.method{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0;margin-bottom:10px;box-shadow:var(--shadow)}
+details.method summary{padding:13px 16px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--brown);list-style:none;display:flex;justify-content:space-between}
+details.method summary::after{content:"+";font-size:18px;color:var(--gold)}
+details.method[open] summary::after{content:"−"}
+details.method .mbody{padding:0 16px 16px;font-size:12.5px;color:#5a5148;line-height:1.6}
+
+/* recommendations */
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:24px}
+.rec-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.rec-col .rc-head{padding:11px 16px;color:#fff;font-weight:700;font-size:14px;letter-spacing:1px}
+.rec-col.stop .rc-head{background:var(--under)}
+.rec-col.cont .rc-head{background:var(--green)}
+.rec-col.start .rc-head{background:var(--gold)}
+.rec-col ul{list-style:none;padding:12px 16px}
+.rec-col li{font-size:12.5px;padding:5px 0 5px 16px;position:relative}
+.rec-col li::before{content:"›";position:absolute;left:0;color:var(--moss);font-weight:700}
+.exp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden}
+.exp-card .ec-head{background:var(--brown);color:#fff;padding:11px 16px;display:flex;align-items:center;gap:10px}
+.exp-card .ec-num{width:26px;height:26px;background:var(--gold);color:var(--brown);border-radius:7px;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.exp-card .ec-title{font-weight:600;font-size:13.5px}
+.exp-body{padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px 18px;font-size:12px}
+.exp-body .ecell b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:2px;font-weight:600}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(40,34,30,.55);backdrop-filter:blur(2px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+.modal-back.open{display:flex}
+.modal{background:var(--ivory);border-radius:var(--radius);max-width:720px;width:100%;box-shadow:var(--shadow-lg);animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{background:var(--brown);color:#fff;padding:18px 22px;border-radius:var(--radius) var(--radius) 0 0;position:relative}
+.modal-head h3{color:#fff;font-size:16px;padding-right:34px;line-height:1.3}
+.modal-head .mclose{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.modal-head .mclose:hover{background:rgba(255,255,255,.28)}
+.modal-body{padding:20px 22px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mmetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.mmetric{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.mmetric b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:3px;font-weight:600}
+.mmetric span{font-size:15px;font-weight:700;color:var(--brown);font-family:'Helvetica Neue',Arial}
+.mnote{background:rgba(200,162,75,.1);border-radius:9px;padding:11px 13px;font-size:12px;color:#6b5a2a;margin-top:8px}
+.msection-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--green);margin:16px 0 6px}
+
+/* footer nav */
+.subnav{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto}
+.subnav .wrap{display:flex;gap:4px;padding:8px 24px}
+.subnav a{font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:8px;white-space:nowrap}
+.subnav a:hover{background:var(--card);color:var(--green);text-decoration:none}
+
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.err-banner{background:var(--under);color:#fff;padding:12px 18px;border-radius:10px;margin-bottom:20px;font-size:13px;display:none}
+
+footer.foot{background:var(--brown);color:#D8CFBF;padding:26px 0;font-size:12px;text-align:center}
+footer.foot b{color:#fff}
+
+@media(max-width:900px){
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .ugc-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .wrap{padding:0 16px}
+  .brandblock h1{font-size:21px}
+  .kpigrid{grid-template-columns:repeat(2,1fr)}
+  .report-shell{padding:16px}
+  .report-kpis{grid-template-columns:1fr}
+  .modal-back{padding:0}
+  .modal{border-radius:0;min-height:100vh}
+  .modal-head{border-radius:0}
+}
+@media(max-width:480px){
+  .kpigrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#kpi">Lewati ke konten utama</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandblock">
+      <div class="eyebrow">Instagram Content Audit</div>
+      <h1>Audit Konten Instagram</h1>
+      <div class="acct" id="acctName">—</div>
+      <div class="metaline">
+        <span>Periode: <b id="mPeriod">—</b></span>
+        <span>Durasi audit: <b id="mDays">—</b></span>
+        <span>Data diperbarui: <b id="mUpdated">—</b></span>
+        <span>Timezone: <b>Asia/Jakarta</b></span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+      <div class="headbtns">
+        <span class="badge snap">◉ Static Data Snapshot</span>
+        <span class="badge part" id="partialBadge">⚠ Partial Data: 14 Juli</span>
+      </div>
+      <div class="headbtns">
+        <button class="btn" id="exportBtn">⤓ Export CSV</button>
+        <button class="btn ghost" id="printBtn">⎙ Print / PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Navigasi bagian">
+  <div class="wrap">
+    <a href="#kpi">Ringkasan</a>
+    <a href="#insights">Insight</a>
+    <a href="#monthly">Bulanan</a>
+    <a href="#format">Format</a>
+    <a href="#classification">Klasifikasi</a>
+    <a href="#objective">Objective</a>
+    <a href="#scatter">Reach × Engagement</a>
+    <a href="#top-content-report">Top Content</a>
+    <a href="#top10">Top 10</a>
+    <a href="#bottom10">Bottom 10</a>
+    <a href="#patterns">Pola</a>
+    <a href="#explorer">Content Explorer</a>
+    <a href="#quality">Data Quality</a>
+    <a href="#method">Metodologi</a>
+    <a href="#recs">Rekomendasi</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="err-banner" id="errBanner"></div>
+
+    <!-- FILTERS -->
+    <div class="filters" id="filters">
+      <div class="filters-top">
+        <h2>Filter Global</h2>
+        <span class="fcount" id="filterCount">— konten</span>
+      </div>
+      <div class="fgrid">
+        <div class="field"><label for="fMonth">Bulan</label><select id="fMonth"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fFormat">Format</label><select id="fFormat"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fClass">Klasifikasi</label><select id="fClass"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fObj">Objective</label><select id="fObj"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fConf">Objective Confidence</label><select id="fConf"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fStatus">Status Performa</label><select id="fStatus"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fMature">Maturity</label><select id="fMature"><option value="">Semua</option></select></div>
+        <div class="field"><label for="fMismatch">Schedule Mismatch</label><select id="fMismatch"><option value="">Semua</option><option value="Yes">Ya</option><option value="No">Tidak</option></select></div>
+        <div class="field"><label for="fSearch">Cari Caption</label><input id="fSearch" type="text" placeholder="kata kunci…"></div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn reset" id="resetBtn">↺ Reset Filter</button>
+        <span class="muted" style="font-size:12px;align-self:center">Sumber: distribusi organik (paid/boosted dikecualikan). Story dikecualikan dari ranking.</span>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE SUMMARY -->
+    <section class="panel" id="kpi">
+      <div class="panel-head"><div><div class="sectlabel">Ikhtisar</div><h2>Ringkasan Performa</h2></div>
+        <span class="sub">Winner dan Underperformer ditentukan dari Engagement Rate dibanding format yang sama.</span></div>
+      <div class="kpigrid" id="kpiGrid"></div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="panel" id="insights">
+      <div class="panel-head"><div><div class="sectlabel">Executive Insights</div><h2>5 Temuan Terpenting</h2></div>
+        <span class="sub">Fakta dipisah dari interpretasi & hipotesis.</span></div>
+      <div class="grid2" id="insightGrid"></div>
+    </section>
+
+    <!-- MONTHLY -->
+    <section class="panel" id="monthly">
+      <div class="panel-head"><div><div class="sectlabel">Tren</div><h2>Performa Bulanan</h2></div>
+        <span class="sub">April & Juli = partial month. Perbandingan pakai median per-post + sample size.</span></div>
+      <div class="grid2">
+        <div class="chart-box"><h3>Median Reach & Views per Post</h3><div class="chint">Hover untuk sample size (n)</div><div class="chart-canvas-wrap"><canvas id="chMonthReach"></canvas></div></div>
+        <div class="chart-box"><h3>Median Engagement Rate (%)</h3><div class="chint">Konten mature saja</div><div class="chart-canvas-wrap"><canvas id="chMonthER"></canvas></div></div>
+        <div class="chart-box"><h3>Frekuensi Posting (post/hari)</h3><div class="chint">Rata-rata harian per periode</div><div class="chart-canvas-wrap"><canvas id="chMonthFreq"></canvas></div></div>
+        <div class="chart-box"><h3>Winner vs Underperformer</h3><div class="chint">Jumlah per periode (mature)</div><div class="chart-canvas-wrap"><canvas id="chMonthStatus"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- FORMAT -->
+    <section class="panel" id="format">
+      <div class="panel-head"><div><div class="sectlabel">Format</div><h2>Performa Berdasarkan Format</h2></div>
+        <span class="sub">Median + rentang P25–P75. Stories dikecualikan dari ranking.</span></div>
+      <div class="grid2">
+        <div class="chart-box"><h3>Median per Format</h3><div class="chint">Reach & Engagement Rate</div><div class="chart-canvas-wrap"><canvas id="chFormat"></canvas></div></div>
+        <div class="tbl-scroll"><table id="formatTbl"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- CLASSIFICATION -->
+    <section class="panel" id="classification">
+      <div class="panel-head"><div><div class="sectlabel">Klasifikasi Harian</div><h2>Performa Berdasarkan Klasifikasi</h2></div>
+        <span class="sub">Berdasarkan HARI publikasi. Bukan hubungan sebab-akibat.</span></div>
+      <div class="card" style="margin-bottom:16px"><div class="tbl-scroll" style="border:none;box-shadow:none"><table id="classTbl"><thead></thead><tbody></tbody></table></div></div>
+      <div class="chart-box"><h3>Median Reach & Engagement Rate per Klasifikasi</h3><div class="chint">Konten mature</div><div class="chart-canvas-wrap" style="height:320px"><canvas id="chClass"></canvas></div></div>
+    </section>
+
+    <!-- OBJECTIVE -->
+    <section class="panel" id="objective">
+      <div class="panel-head"><div><div class="sectlabel">Objective</div><h2>Performa Berdasarkan Objective</h2></div>
+        <span class="sub">Perbandingan metrik aktual per tujuan konten.</span></div>
+      <div class="tbl-scroll"><table id="objTbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- SCATTER -->
+    <section class="panel" id="scatter">
+      <div class="panel-head"><div><div class="sectlabel">Distribusi</div><h2>Reach × Engagement Rate</h2></div>
+        <span class="sub">Warna = klasifikasi · ukuran = views · klik titik untuk detail</span></div>
+      <div class="chart-box"><div class="chart-canvas-wrap" style="height:440px"><canvas id="chScatter"></canvas></div></div>
+    </section>
+
+    <!-- TOP CONTENT REPORT -->
+    <section class="panel" id="top-content-report">
+      <div class="panel-head"><div><div class="sectlabel">Laporan Tambahan</div><h2>Top Content Berdasarkan Reach</h2></div>
+        <span class="sub">Periode lengkap workbook: 6 April–13 Juli 2026 · organik, tanpa ads/boosted</span></div>
+      <div class="report-shell">
+        <div class="report-note" role="note" aria-label="Alasan memakai median">
+          <span class="report-note-icon" aria-hidden="true">!</span>
+          <div><strong>Alasan memakai median</strong><p>Median lebih mewakili performa tipikal karena tidak mudah terdorong oleh satu konten dengan reach sangat tinggi atau viral. Contohnya, reach 1.912 dapat membuat rata-rata terlihat lebih tinggi daripada kondisi mayoritas konten.</p></div>
+        </div>
+
+        <article class="report-block" aria-labelledby="imageCarouselTitle">
+          <div class="report-title">
+            <span class="report-index" aria-hidden="true">01</span>
+            <div><h3 id="imageCarouselTitle">Top Content Image–Carousel</h3><p>10 teratas dari 41 konten Image &amp; Carousel, diurutkan berdasarkan Reach.</p></div>
+          </div>
+          <div class="report-kpis">
+            <div class="report-kpi"><b>1.912</b><span>Reach tertinggi</span></div>
+            <div class="report-kpi"><b>354</b><span>Median reach Top 10</span></div>
+            <div class="report-kpi"><b>6,2%</b><span>ER agregat Top 10</span></div>
+          </div>
+          <div class="tbl-scroll">
+            <table aria-label="Top 10 konten Image dan Carousel berdasarkan reach">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Tanggal</th><th scope="col">Tipe</th><th scope="col">Ringkasan Konten</th><th scope="col">Reach</th><th scope="col">Likes</th><th scope="col">Comments</th><th scope="col">Interaksi</th><th scope="col">ER</th><th scope="col">Post</th></tr></thead>
+              <tbody>
+                <tr><td><span class="rank-badge top3">1</span></td><td class="nowrap">19 Apr 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Pemandangan langka “si elang” mendarat bareng di Bukit Batu Hijau — komunitas THORS SilaTHORahmi 2.0</td><td><b>1.912</b></td><td>81</td><td>36</td><td>137</td><td>7,2%</td><td><a class="openbtn" href="https://www.instagram.com/p/DXUHTAemtm2/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge top3">2</span></td><td class="nowrap">1 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Ngecamp di Gunung Pancar dapat apa saja? Swipe untuk cari tahu</td><td><b>717</b></td><td>25</td><td>2</td><td>33</td><td>4,6%</td><td><a class="openbtn" href="https://www.instagram.com/p/DXy37oJmg_-/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge top3">3</span></td><td class="nowrap">27 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Dari semua fakta tadi, mana yang baru kamu tahu?</td><td><b>408</b></td><td>24</td><td>0</td><td>26</td><td>6,4%</td><td><a class="openbtn" href="https://www.instagram.com/p/DY1vLI7mvRk/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">4</span></td><td class="nowrap">31 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Momen keluarga yang tidak bisa diganti gadget — UGC repost @a4familycamp</td><td><b>378</b></td><td>13</td><td>3</td><td>19</td><td>5,0%</td><td><a class="openbtn" href="https://www.instagram.com/p/DZAChWxCQSI/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">5</span></td><td class="nowrap">2 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Siapa yang butuh pelarian sejenak dari hiruk pikuk kota?</td><td><b>377</b></td><td>16</td><td>0</td><td>20</td><td>5,3%</td><td><a class="openbtn" href="https://www.instagram.com/p/DX1guGUmoQN/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">6</span></td><td class="nowrap">3 Jun 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Dari empat poin ini, mana yang pernah kamu lakukan tanpa sadar?</td><td><b>331</b></td><td>11</td><td>0</td><td>14</td><td>4,2%</td><td><a class="openbtn" href="https://www.instagram.com/p/DZHrowlmET8/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">7</span></td><td class="nowrap">30 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Camping lebih seru bersama orang tersayang — Pancar Camp Small Group</td><td><b>326</b></td><td>8</td><td>0</td><td>9</td><td>2,8%</td><td><a class="openbtn" href="https://www.instagram.com/p/DY9gAKqif4g/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">8</span></td><td class="nowrap">7 Apr 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Keseruan Halal Bihalal RT 01 RW 19 Griya Telaga Permai</td><td><b>300</b></td><td>21</td><td>3</td><td>24</td><td>8,0%</td><td><a class="openbtn" href="https://www.instagram.com/p/DW03ruLmsmT/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">9</span></td><td class="nowrap">20 Mei 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Kurangi screen time, luangkan momen menikmati alam bersama keluarga</td><td><b>296</b></td><td>13</td><td>0</td><td>23</td><td>7,8%</td><td><a class="openbtn" href="https://www.instagram.com/p/DYjtsYDGrTl/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">10</span></td><td class="nowrap">25 Apr 2026</td><td><span class="thumbchip" aria-label="Carousel">▤</span></td><td class="cap-cell">Inspirasi aktivitas untuk weekend di Gunung Pancar</td><td><b>280</b></td><td>17</td><td>0</td><td>23</td><td>8,2%</td><td><a class="openbtn" href="https://www.instagram.com/p/DXiaUysGlGa/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="report-source">Temuan utama: seluruh posisi Top 10 Image–Carousel ditempati Carousel; Foto pertama baru muncul pada peringkat 14 di workbook.</p>
+        </article>
+
+
+        <article class="report-block" aria-labelledby="reelsTitle">
+          <div class="report-title">
+            <span class="report-index" aria-hidden="true">02</span>
+            <div><h3 id="reelsTitle">Top Content Reels</h3><p>10 teratas dari 18 Reels organik, diurutkan berdasarkan Reach.</p></div>
+          </div>
+          <div class="report-kpis">
+            <div class="report-kpi"><b>720</b><span>Reach tertinggi</span></div>
+            <div class="report-kpi"><b>468</b><span>Median reach Top 10</span></div>
+            <div class="report-kpi"><b>6,5%</b><span>ER agregat Top 10</span></div>
+          </div>
+          <div class="tbl-scroll">
+            <table aria-label="Top 10 Reels berdasarkan reach">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Tanggal</th><th scope="col">Ringkasan Konten</th><th scope="col">Reach</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th><th scope="col">Interaksi</th><th scope="col">ER</th><th scope="col">Post</th></tr></thead>
+              <tbody>
+                <tr><td><span class="rank-badge top3">1</span></td><td class="nowrap">21 Apr 2026</td><td class="cap-cell">Recap SilaTHORahmi 2.0 — komunitas Toyota Harrier Owners &amp; Friends</td><td><b>720</b></td><td>946</td><td>59</td><td>8</td><td>76</td><td>10,6%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DXZOrhnkadl/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge top3">2</span></td><td class="nowrap">29 Mei 2026</td><td class="cap-cell">Weekend terasa lebih tenang saat ditemani suasana alam</td><td><b>612</b></td><td>849</td><td>26</td><td>12</td><td>41</td><td>6,7%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DY646gmARoV/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge top3">3</span></td><td class="nowrap">6 Jun 2026</td><td class="cap-cell">Trekking, piknik, outbound, camping, dan paintball di Gunung Pancar</td><td><b>564</b></td><td>790</td><td>15</td><td>0</td><td>22</td><td>3,9%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DZPfKcip8CJ/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">4</span></td><td class="nowrap">13 Jun 2026</td><td class="cap-cell">Tempat setenang ini ternyata masih dekat dari Jakarta</td><td><b>560</b></td><td>785</td><td>19</td><td>0</td><td>25</td><td>4,5%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DZhh7ZxRP_K/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">5</span></td><td class="nowrap">6 Apr 2026</td><td class="cap-cell">Halal Bihalal RT 01 RW 19 Griya Telaga Permai — versi video</td><td><b>506</b></td><td>638</td><td>18</td><td>2</td><td>22</td><td>4,3%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DWykJuokYq_/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">6</span></td><td class="nowrap">17 Mei 2026</td><td class="cap-cell">Outbound team building PT International Chemical Industry</td><td><b>429</b></td><td>597</td><td>14</td><td>1</td><td>23</td><td>5,4%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DYb_Tk8pdJ0/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">7</span></td><td class="nowrap">24 Mei 2026</td><td class="cap-cell">Nikmati alam, kopi hangat, dan suasana menenangkan</td><td><b>414</b></td><td>538</td><td>15</td><td>3</td><td>21</td><td>5,1%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DYuBLkjRPpr/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">8</span></td><td class="nowrap">22 Jun 2026</td><td class="cap-cell">Reveal logo baru Gunung Pancar — identitas visual baru</td><td><b>398</b></td><td>644</td><td>35</td><td>3</td><td>50</td><td>12,6%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DZ4T9IlxpqV/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">9</span></td><td class="nowrap">3 Mei 2026</td><td class="cap-cell">Trekking keluarga besar KESMAS UIN Jakarta</td><td><b>357</b></td><td>485</td><td>14</td><td>0</td><td>25</td><td>7,0%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DX38lc0xqoV/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+                <tr><td><span class="rank-badge">10</span></td><td class="nowrap">16 Mei 2026</td><td class="cap-cell">Pelan-pelan menikmati langkah di antara rimbunnya pinus</td><td><b>346</b></td><td>463</td><td>11</td><td>0</td><td>16</td><td>4,6%</td><td><a class="openbtn" href="https://www.instagram.com/reel/DYZabjpJ1W6/" target="_blank" rel="noopener noreferrer">Buka Post ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="report-source">Pola menonjol: kolaborasi komunitas/corporate outing konsisten berada di papan atas. “Reveal logo baru” hanya peringkat 8 berdasarkan Reach, tetapi memiliki ER tertinggi dalam Top 10 Reels (12,6%).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOP 10 -->
+    <section class="panel" id="top10">
+      <div class="panel-head"><div><div class="sectlabel">Peringkat</div><h2>Top 10 Konten</h2></div>
+        <span class="sub">Konten mature dengan Engagement Rate relatif tertinggi dalam formatnya.</span></div>
+      <div class="tbl-scroll"><table id="topTbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- BOTTOM 10 -->
+    <section class="panel" id="bottom10">
+      <div class="panel-head"><div><div class="sectlabel">Peringkat</div><h2>Bottom 10 Konten</h2></div>
+        <span class="sub">Konten mature dengan Engagement Rate relatif terendah dalam formatnya.</span></div>
+      <div class="tbl-scroll"><table id="botTbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- LOWEST CLASS -->
+    <section class="panel" id="lowclass">
+      <div class="panel-head"><div><div class="sectlabel">Diagnostik</div><h2>Klasifikasi dengan Performa Relatif Terendah</h2></div></div>
+      <div class="card" id="lowClassCard"></div>
+    </section>
+
+    <!-- PATTERNS -->
+    <section class="panel" id="patterns">
+      <div class="panel-head"><div><div class="sectlabel">Pola</div><h2>Pola Menang & Pola Gagal</h2></div>
+        <span class="sub">Setiap pola menyertakan jumlah konten pendukung & contoh berlink.</span></div>
+      <div class="grid2">
+        <div class="pat-col"><h3>✓ Winning Patterns</h3><div id="winPatterns"></div></div>
+        <div class="pat-col"><h3>✕ Underperforming Patterns</h3><div id="losePatterns"></div></div>
+      </div>
+    </section>
+
+    <!-- EXPLORER -->
+    <section class="panel" id="explorer">
+      <div class="panel-head"><div><div class="sectlabel">Eksplorasi</div><h2>Content Explorer</h2></div>
+        <span class="sub" id="expCount">—</span></div>
+      <div class="exp-controls">
+        <input type="search" id="expSearch" placeholder="Cari caption, tanggal, format…" aria-label="Cari konten">
+        <div class="colvis">
+          <button class="btn reset" id="colvisBtn" aria-expanded="false">⚙ Kolom</button>
+          <div class="colvis-menu" id="colvisMenu" role="menu"></div>
+        </div>
+      </div>
+      <div class="tbl-scroll" style="max-height:560px"><table id="expTbl"><thead></thead><tbody></tbody></table></div>
+      <div class="pager"><span id="pagerInfo"></span><button id="prevPage">‹ Sebelumnya</button><button id="nextPage">Berikutnya ›</button></div>
+    </section>
+
+    <!-- DATA QUALITY -->
+    <section class="panel" id="quality">
+      <div class="panel-head"><div><div class="sectlabel">Kualitas Data</div><h2>Data Quality</h2></div></div>
+      <div class="dq-grid" id="dqGrid"></div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="panel" id="method">
+      <div class="panel-head"><div><div class="sectlabel">Metodologi</div><h2>Cara Membaca Audit Ini</h2></div></div>
+      <div id="methodBox"></div>
+    </section>
+
+    <!-- RECS -->
+    <section class="panel" id="recs">
+      <div class="panel-head"><div><div class="sectlabel">Strategi</div><h2>Rekomendasi 90 Hari</h2></div></div>
+      <div class="rec-grid" id="recGrid"></div>
+      <h3 style="font-size:16px;margin:8px 0 14px">5 Eksperimen Konten</h3>
+      <div style="display:flex;flex-direction:column;gap:14px" id="expGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <b>Audit Konten Instagram · TWA Gunung Pancar</b><br>
+    Static snapshot dari Instagram Insights via Supermetrics · Data tidak live-update · Timezone Asia/Jakarta
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Detail Konten</h3>
+      <button class="mclose" id="modalClose" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+"use strict";
+/* ============ SNAPSHOT (embedded, actual Supermetrics data) ============ */
+const SNAP = {"meta":{"account_name":"TWA Gunung Pancar (@gunungpancar.official_id)","account_id":"17841405929171200","period_start":"2026-04-06","period_end":"2026-07-14","audit_days":100,"timezone":"Asia/Jakarta","data_extraction_timestamp":"2026-07-14T20:30:00+07:00","complete_data_end":"2026-07-13","partial_day":"2026-07-14","source":"Instagram Insights via Supermetrics MCP","organic_only":true,"snapshot_type":"Static Data Snapshot"},"records":[{"media_id":"17898734373430029","published_date":"2026-04-29","published_time":"18:02","timestamp":"2026-04-29T18:02:00+07:00","day":"Wednesday","month_bucket":"April (partial)","caption":"Bebas overthinking liburan ke Gunung Pancar - info resmi & transparan","permalink":"https://www.instagram.com/p/DXtozx8kYxc/","format":"Single Image","product_type":"FEED","classification":"Educational","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"CTA 'klik link bio/DM', arahkan ke website reservasi","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":75.2,"maturity":"Mature","views":412,"reach":209,"likes":10,"comments":0,"saves":0,"shares":0,"interactions":11,"calc_interactions":10,"profile_visits":3,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.263,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":1.435,"views_per_reach":1.971,"outlier_flag":"No Outlier"},{"media_id":"17928277587314052","published_date":"2026-06-07","published_time":"18:00","timestamp":"2026-06-07T18:00:00+07:00","day":"Sunday","month_bucket":"Juni","caption":"Bulan Mei banyak cerita seru (recap) - tag teman camping","permalink":"https://www.instagram.com/p/DZSEAALDq0Y/","format":"Single Image","product_type":"FEED","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Recap bulanan, tone apresiatif, CTA tag teman lemah","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight) tapi konten recap, bukan repost pengunjung","content_age_days":36.2,"maturity":"Mature","views":323,"reach":181,"likes":10,"comments":0,"saves":2,"shares":0,"interactions":12,"calc_interactions":12,"profile_visits":10,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.63,"save_rate":1.105,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":5.525,"views_per_reach":1.785,"outlier_flag":"No Outlier"},{"media_id":"17948938842139898","published_date":"2026-04-27","published_time":"18:04","timestamp":"2026-04-27T18:04:00+07:00","day":"Monday","month_bucket":"April (partial)","caption":"PENGUMUMAN PENTING - satu-satunya akun resmi","permalink":"https://www.instagram.com/p/DXofhFDkZSe/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Awareness","objective_confidence":"High","objective_evidence":"Pengumuman akun resmi - edukasi brand/anti-impersonasi","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":77.2,"maturity":"Mature","views":490,"reach":262,"likes":11,"comments":2,"saves":0,"shares":1,"interactions":14,"calc_interactions":14,"profile_visits":13,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.344,"save_rate":0,"share_rate":0.382,"comment_rate":0.763,"follow_rate":0,"profile_visit_rate":4.962,"views_per_reach":1.87,"outlier_flag":"No Outlier"},{"media_id":"17958187029155485","published_date":"2026-07-06","published_time":"18:00","timestamp":"2026-07-06T18:00:00+07:00","day":"Monday","month_bucket":"Juli (partial)","caption":"Senin pagi penuh tantangan - tulis destinasi alam di komentar","permalink":"https://www.instagram.com/p/Dacu_bNjOau/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pertanyaan 'tulis destinasi di komentar'","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":7.2,"maturity":"Mature","views":143,"reach":83,"likes":3,"comments":0,"saves":0,"shares":0,"interactions":3,"calc_interactions":3,"profile_visits":2,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":3.614,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":2.41,"views_per_reach":1.723,"outlier_flag":"No Outlier"},{"media_id":"18007812893910693","published_date":"2026-05-18","published_time":"18:00","timestamp":"2026-05-18T18:00:00+07:00","day":"Monday","month_bucket":"Mei","caption":"Senin terbaik kopi hangat - hubungi kami 0811-1000-2727","permalink":"https://www.instagram.com/p/DYekGvzGsBE/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"CTA nomor WhatsApp untuk reservasi","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":56.2,"maturity":"Mature","views":320,"reach":197,"likes":7,"comments":0,"saves":0,"shares":0,"interactions":7,"calc_interactions":7,"profile_visits":7,"follows":1,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":3.553,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0.508,"profile_visit_rate":3.553,"views_per_reach":1.624,"outlier_flag":"No Outlier"},{"media_id":"18080308697553394","published_date":"2026-05-13","published_time":"18:00","timestamp":"2026-05-13T18:00:00+07:00","day":"Wednesday","month_bucket":"Mei","caption":"Transparansi itu penting - kenali ciri pembayaran resmi","permalink":"https://www.instagram.com/p/DYRsH74mnYs/","format":"Single Image","product_type":"FEED","classification":"Educational","objective":"Education","objective_confidence":"Medium","objective_evidence":"Edukasi ciri pembayaran resmi/anti-pungli","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":61.2,"maturity":"Mature","views":346,"reach":224,"likes":9,"comments":0,"saves":0,"shares":1,"interactions":10,"calc_interactions":10,"profile_visits":1,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.464,"save_rate":0,"share_rate":0.446,"comment_rate":0,"follow_rate":0,"profile_visit_rate":0.446,"views_per_reach":1.545,"outlier_flag":"No Outlier"},{"media_id":"18082929941577166","published_date":"2026-04-26","published_time":"18:02","timestamp":"2026-04-26T18:02:00+07:00","day":"Sunday","month_bucket":"April (partial)","caption":"Hati-hati cari info di internet - ketik gunungpancar.co.id","permalink":"https://www.instagram.com/p/DXl6EKNEY7d/","format":"Single Image","product_type":"FEED","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Edukasi kanal resmi, save reminder","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight) tapi konten edukasi kanal resmi","content_age_days":78.2,"maturity":"Mature","views":341,"reach":187,"likes":11,"comments":0,"saves":0,"shares":0,"interactions":12,"calc_interactions":11,"profile_visits":13,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.417,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":6.952,"views_per_reach":1.824,"outlier_flag":"No Outlier"},{"media_id":"18092599436372947","published_date":"2026-07-13","published_time":"17:50","timestamp":"2026-07-13T17:50:00+07:00","day":"Monday","month_bucket":"Juli (partial)","caption":"Kadang butuh berhenti sebentar (repost 29 Jun) - pilih yang mana","permalink":"https://www.instagram.com/p/DauvYvrFFiV/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"Pertanyaan pilihan di komentar (repost)","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":0.3,"maturity":"Insufficient Maturity","views":76,"reach":35,"likes":5,"comments":0,"saves":0,"shares":0,"interactions":5,"calc_interactions":5,"profile_visits":7,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":14.286,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":20,"views_per_reach":2.171,"outlier_flag":"No Outlier"},{"media_id":"18103093516957816","published_date":"2026-05-22","published_time":"18:05","timestamp":"2026-05-22T18:05:00+07:00","day":"Friday","month_bucket":"Mei","caption":"Terima kasih berbagi momen (foto credit @deninovipratama_)","permalink":"https://www.instagram.com/p/DYo3xUomnv8/","format":"Single Image","product_type":"FEED","classification":"Activity Showcase","objective":"Awareness","objective_confidence":"Low","objective_evidence":"Apresiasi + credit foto, CTA lemah","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":52.2,"maturity":"Mature","views":366,"reach":212,"likes":9,"comments":0,"saves":0,"shares":0,"interactions":9,"calc_interactions":9,"profile_visits":7,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.245,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":3.302,"views_per_reach":1.726,"outlier_flag":"No Outlier"},{"media_id":"18103375196039160","published_date":"2026-06-29","published_time":"18:00","timestamp":"2026-06-29T18:00:00+07:00","day":"Monday","month_bucket":"Juni","caption":"Kadang butuh berhenti sebentar (asli) - tulis pilihan di komentar","permalink":"https://www.instagram.com/p/DaKtaJUCBvL/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pertanyaan 'tulis pilihan & alasan'","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":14.2,"maturity":"Mature","views":257,"reach":142,"likes":5,"comments":0,"saves":0,"shares":0,"interactions":5,"calc_interactions":5,"profile_visits":1,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":3.521,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":0.704,"views_per_reach":1.81,"outlier_flag":"No Outlier"},{"media_id":"18104290924812715","published_date":"2026-06-01","published_time":"18:00","timestamp":"2026-06-01T18:00:00+07:00","day":"Monday","month_bucket":"Juni","caption":"Senin bukan musuh - tag orang spesial","permalink":"https://www.instagram.com/p/DZCnPMWGig6/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"CTA tag orang spesial","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":42.2,"maturity":"Mature","views":291,"reach":181,"likes":7,"comments":0,"saves":0,"shares":0,"interactions":7,"calc_interactions":7,"profile_visits":3,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":3.867,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":1.657,"views_per_reach":1.608,"outlier_flag":"No Outlier"},{"media_id":"18116190869505104","published_date":"2026-07-12","published_time":"18:08","timestamp":"2026-07-12T18:08:00+07:00","day":"Sunday","month_bucket":"Juli (partial)","caption":"Valid - Google Review testimoni pengunjung","permalink":"https://www.instagram.com/p/DasMsAMR7AV/","format":"Single Image","product_type":"FEED","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Sosial proof Google Review","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight); Google Review = mendekati UGC/testimoni (borderline sesuai)","content_age_days":1.2,"maturity":"Insufficient Maturity","views":125,"reach":55,"likes":6,"comments":0,"saves":0,"shares":0,"interactions":6,"calc_interactions":6,"profile_visits":3,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":10.909,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":5.455,"views_per_reach":2.273,"outlier_flag":"No Outlier"},{"media_id":"18156642811470155","published_date":"2026-07-01","published_time":"18:00","timestamp":"2026-07-01T18:00:00+07:00","day":"Wednesday","month_bucket":"Juli (partial)","caption":"Satu-satunya akun resmi - klik link bio WhatsApp","permalink":"https://www.instagram.com/p/DaPzNIjxerT/","format":"Single Image","product_type":"FEED","classification":"Educational","objective":"Conversion","objective_confidence":"High","objective_evidence":"CTA klik link bio ke WhatsApp resmi","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":12.2,"maturity":"Mature","views":328,"reach":183,"likes":7,"comments":0,"saves":0,"shares":1,"interactions":8,"calc_interactions":8,"profile_visits":9,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.372,"save_rate":0,"share_rate":0.546,"comment_rate":0,"follow_rate":0,"profile_visit_rate":4.918,"views_per_reach":1.792,"outlier_flag":"No Outlier"},{"media_id":"18193892248369907","published_date":"2026-05-25","published_time":"18:00","timestamp":"2026-05-25T18:00:00+07:00","day":"Monday","month_bucket":"Mei","caption":"Selamat pagi - apa rencana akhir pekan, tag teman","permalink":"https://www.instagram.com/p/DYwlpb0mj8E/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"CTA tag teman","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":49.2,"maturity":"Mature","views":310,"reach":183,"likes":10,"comments":0,"saves":2,"shares":0,"interactions":12,"calc_interactions":12,"profile_visits":4,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.557,"save_rate":1.093,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":2.186,"views_per_reach":1.694,"outlier_flag":"No Outlier"},{"media_id":"18332225665284210","published_date":"2026-06-15","published_time":"18:00","timestamp":"2026-06-15T18:00:00+07:00","day":"Monday","month_bucket":"Juni","caption":"Kota vs Alam - Tim Kota atau Tim Alam","permalink":"https://www.instagram.com/p/DZmqSCEjYh-/","format":"Single Image","product_type":"FEED","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pilihan 'Tim Kota/Tim Alam' di komentar","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":28.2,"maturity":"Mature","views":404,"reach":214,"likes":7,"comments":2,"saves":0,"shares":0,"interactions":9,"calc_interactions":9,"profile_visits":6,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.206,"save_rate":0,"share_rate":0,"comment_rate":0.935,"follow_rate":0,"profile_visit_rate":2.804,"views_per_reach":1.888,"outlier_flag":"No Outlier"},{"media_id":"18358743304238193","published_date":"2026-05-07","published_time":"18:00","timestamp":"2026-05-07T18:00:00+07:00","day":"Thursday","month_bucket":"Mei","caption":"Waspada pungli - kenali apa saja termasuk tiket","permalink":"https://www.instagram.com/p/DYCOW68kRLG/","format":"Single Image","product_type":"FEED","classification":"Unscheduled / Perlu Verifikasi","objective":"Education","objective_confidence":"Medium","objective_evidence":"Edukasi komponen tiket/anti-pungli","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":67.2,"maturity":"Mature","views":305,"reach":166,"likes":8,"comments":0,"saves":0,"shares":0,"interactions":8,"calc_interactions":8,"profile_visits":2,"follows":0,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.819,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":0,"profile_visit_rate":1.205,"views_per_reach":1.837,"outlier_flag":"No Outlier"},{"media_id":"17887647477476901","published_date":"2026-05-04","published_time":"18:05","timestamp":"2026-05-04T18:05:00+07:00","day":"Monday","month_bucket":"Mei","caption":"Long weekend mau kemana - konsultasi via telepon","permalink":"https://www.instagram.com/p/DX6hfSImr6e/","format":"Carousel","product_type":"FEED","classification":"Motivation Monday","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"CTA konsultasi via telepon","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":70.2,"maturity":"Mature","views":367,"reach":182,"likes":9,"comments":0,"saves":1,"shares":0,"interactions":10,"calc_interactions":10,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.495,"save_rate":0.549,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.016,"outlier_flag":"No Outlier"},{"media_id":"17910930120219915","published_date":"2026-05-31","published_time":"18:01","timestamp":"2026-05-31T18:01:00+07:00","day":"Sunday","month_bucket":"Mei","caption":"UGC momen keluarga (@a4familycamp) - siapa mau quality time","permalink":"https://www.instagram.com/p/DZAChWxCQSI/","format":"Carousel","product_type":"FEED","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"UGC repost, CTA engagement lemah","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":43.2,"maturity":"Mature","views":707,"reach":378,"likes":13,"comments":3,"saves":0,"shares":2,"interactions":19,"calc_interactions":18,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.026,"save_rate":0,"share_rate":0.529,"comment_rate":0.794,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.87,"outlier_flag":"No Outlier"},{"media_id":"17940307464212111","published_date":"2026-05-10","published_time":"18:00","timestamp":"2026-05-10T18:00:00+07:00","day":"Sunday","month_bucket":"Mei","caption":"Kata Mereka - ulasan jujur pengunjung, DM konsultasi gratis","permalink":"https://www.instagram.com/p/DYJ9ptsGsoN/","format":"Carousel","product_type":"FEED","classification":"UGC Spotlight","objective":"Conversion","objective_confidence":"High","objective_evidence":"Ulasan + CTA DM konsultasi/booking","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":64.2,"maturity":"Mature","views":350,"reach":198,"likes":10,"comments":0,"saves":0,"shares":0,"interactions":10,"calc_interactions":10,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.051,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.768,"outlier_flag":"No Outlier"},{"media_id":"17950485948159527","published_date":"2026-05-27","published_time":"18:00","timestamp":"2026-05-27T18:00:00+07:00","day":"Wednesday","month_bucket":"Mei","caption":"Dari semua fakta - mana yang baru kamu tahu","permalink":"https://www.instagram.com/p/DY1vLI7mvRk/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Education","objective_confidence":"High","objective_evidence":"Konten fakta + pertanyaan edukatif","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":47.2,"maturity":"Mature","views":718,"reach":408,"likes":24,"comments":0,"saves":0,"shares":2,"interactions":26,"calc_interactions":26,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.373,"save_rate":0,"share_rate":0.49,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.76,"outlier_flag":"No Outlier"},{"media_id":"18053883716738685","published_date":"2026-06-12","published_time":"18:00","timestamp":"2026-06-12T18:00:00+07:00","day":"Friday","month_bucket":"Juni","caption":"Setiap orang alasan kembali - alasan slide nomor berapa","permalink":"https://www.instagram.com/p/DZe79HIGnVh/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pertanyaan 'alasan slide nomor berapa'","schedule_mismatch":"Yes","mismatch_note":"Jumat (Activity Showcase) tapi konten engagement question","content_age_days":31.2,"maturity":"Mature","views":482,"reach":248,"likes":12,"comments":1,"saves":1,"shares":0,"interactions":14,"calc_interactions":14,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.645,"save_rate":0.403,"share_rate":0,"comment_rate":0.403,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.944,"outlier_flag":"No Outlier"},{"media_id":"18063288212690360","published_date":"2026-04-07","published_time":"16:52","timestamp":"2026-04-07T16:52:00+07:00","day":"Tuesday","month_bucket":"April (partial)","caption":"Halal Bihalal RT01 RW19 Griya Telaga Permai","permalink":"https://www.instagram.com/p/DW03ruLmsmT/","format":"Carousel","product_type":"FEED","classification":"Unscheduled / Perlu Verifikasi","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Dokumentasi event komunitas","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":97.3,"maturity":"Mature","views":596,"reach":300,"likes":21,"comments":3,"saves":0,"shares":0,"interactions":24,"calc_interactions":24,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":8,"save_rate":0,"share_rate":0,"comment_rate":1,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.987,"outlier_flag":"No Outlier"},{"media_id":"18066616133427872","published_date":"2026-06-17","published_time":"18:00","timestamp":"2026-06-17T18:00:00+07:00","day":"Wednesday","month_bucket":"Juni","caption":"Quiz ringan - kalau di Gunung Pancar pilih yang mana","permalink":"https://www.instagram.com/p/DZrz5vhDCk1/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Engagement","objective_confidence":"High","objective_evidence":"Quiz pilihan di komentar","schedule_mismatch":"Yes","mismatch_note":"Rabu (Educational) tapi konten quiz engagement","content_age_days":26.2,"maturity":"Mature","views":562,"reach":271,"likes":7,"comments":0,"saves":0,"shares":3,"interactions":11,"calc_interactions":10,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.059,"save_rate":0,"share_rate":1.107,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.074,"outlier_flag":"No Outlier"},{"media_id":"18066717668470892","published_date":"2026-06-24","published_time":"18:00","timestamp":"2026-06-24T18:00:00+07:00","day":"Wednesday","month_bucket":"Juni","caption":"Healing dekat Jakarta - Pancar Camp Mandiri BYOG","permalink":"https://www.instagram.com/p/DZ91cmbibt3/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Promosi paket + info booking","schedule_mismatch":"Yes","mismatch_note":"Rabu (Educational) tapi konten promosi paket","content_age_days":19.2,"maturity":"Mature","views":493,"reach":226,"likes":14,"comments":0,"saves":1,"shares":1,"interactions":16,"calc_interactions":16,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":7.08,"save_rate":0.442,"share_rate":0.442,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.181,"outlier_flag":"No Outlier"},{"media_id":"18076872548433241","published_date":"2026-06-10","published_time":"18:00","timestamp":"2026-06-10T18:00:00+07:00","day":"Wednesday","month_bucket":"Juni","caption":"FAQ pengunjung - save untuk referensi liburan","permalink":"https://www.instagram.com/p/DZZyX1dlxWp/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Education","objective_confidence":"High","objective_evidence":"FAQ, CTA save","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":33.2,"maturity":"Mature","views":529,"reach":232,"likes":10,"comments":0,"saves":0,"shares":0,"interactions":10,"calc_interactions":10,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.31,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.28,"outlier_flag":"No Outlier"},{"media_id":"18081966296121797","published_date":"2026-05-02","published_time":"19:22","timestamp":"2026-05-02T19:22:00+07:00","day":"Saturday","month_bucket":"Mei","caption":"Siapa butuh pelarian - 3 area camping, cek website","permalink":"https://www.instagram.com/p/DX1guGUmoQN/","format":"Carousel","product_type":"FEED","classification":"Weekend Vibes","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Promosi area camping + link website","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":72.2,"maturity":"Mature","views":734,"reach":377,"likes":16,"comments":0,"saves":1,"shares":1,"interactions":20,"calc_interactions":18,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.305,"save_rate":0.265,"share_rate":0.265,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.947,"outlier_flag":"No Outlier"},{"media_id":"18089037137523019","published_date":"2026-04-19","published_time":"20:05","timestamp":"2026-04-19T20:05:00+07:00","day":"Sunday","month_bucket":"April (partial)","caption":"THORS SilaTHORahmi 2.0 - solidaritas komunitas Toyota Harrier","permalink":"https://www.instagram.com/p/DXUHTAemtm2/","format":"Carousel","product_type":"FEED","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"High","objective_evidence":"Dokumentasi komunitas besar, reach-driven","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":85.2,"maturity":"Mature","views":3804,"reach":1912,"likes":81,"comments":36,"saves":0,"shares":9,"interactions":137,"calc_interactions":126,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":7.165,"save_rate":0,"share_rate":0.471,"comment_rate":1.883,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.99,"outlier_flag":"No Outlier"},{"media_id":"18097033433127366","published_date":"2026-05-08","published_time":"18:00","timestamp":"2026-05-08T18:00:00+07:00","day":"Friday","month_bucket":"Mei","caption":"Penat kota - 3 opsi transportasi ke Gunung Pancar","permalink":"https://www.instagram.com/p/DYE0EdMGpMV/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Education","objective_confidence":"High","objective_evidence":"Panduan transportasi/rute (swipe)","schedule_mismatch":"Yes","mismatch_note":"Jumat (Activity Showcase) tapi konten edukasi transportasi","content_age_days":66.2,"maturity":"Mature","views":337,"reach":181,"likes":15,"comments":0,"saves":1,"shares":0,"interactions":18,"calc_interactions":16,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":9.945,"save_rate":0.552,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.862,"outlier_flag":"No Outlier"},{"media_id":"18101611072839818","published_date":"2026-05-20","published_time":"18:00","timestamp":"2026-05-20T18:00:00+07:00","day":"Wednesday","month_bucket":"Mei","caption":"Kurangi screen time - momen bersama keluarga","permalink":"https://www.instagram.com/p/DYjtsYDGrTl/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Lifestyle keluarga, tema kualitas waktu","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":54.2,"maturity":"Mature","views":521,"reach":296,"likes":13,"comments":0,"saves":1,"shares":7,"interactions":23,"calc_interactions":21,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":7.77,"save_rate":0.338,"share_rate":2.365,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.76,"outlier_flag":"No Outlier"},{"media_id":"18107065685084642","published_date":"2026-06-26","published_time":"18:00","timestamp":"2026-06-26T18:00:00+07:00","day":"Friday","month_bucket":"Juni","caption":"Mitos camping - save buat camping pertama","permalink":"https://www.instagram.com/p/DaC_CO2H9oO/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Education","objective_confidence":"High","objective_evidence":"Mitos vs fakta camping, CTA save","schedule_mismatch":"Yes","mismatch_note":"Jumat (Activity Showcase) tapi konten edukasi mitos","content_age_days":17.2,"maturity":"Mature","views":546,"reach":267,"likes":16,"comments":0,"saves":1,"shares":1,"interactions":18,"calc_interactions":18,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.742,"save_rate":0.375,"share_rate":0.375,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.045,"outlier_flag":"No Outlier"},{"media_id":"18114654523793534","published_date":"2026-05-11","published_time":"18:00","timestamp":"2026-05-11T18:00:00+07:00","day":"Monday","month_bucket":"Mei","caption":"Selamat hari Senin - mode kerja dulu biar bisa liburan","permalink":"https://www.instagram.com/p/DYMigSqGu0n/","format":"Carousel","product_type":"FEED","classification":"Motivation Monday","objective":"Awareness","objective_confidence":"Low","objective_evidence":"Sapaan Senin, caption pendek tanpa CTA","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":63.2,"maturity":"Mature","views":357,"reach":201,"likes":9,"comments":0,"saves":0,"shares":0,"interactions":9,"calc_interactions":9,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.478,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.776,"outlier_flag":"No Outlier"},{"media_id":"18115315645698396","published_date":"2026-07-08","published_time":"18:50","timestamp":"2026-07-08T18:50:00+07:00","day":"Wednesday","month_bucket":"Juli (partial)","caption":"Night Picnic di bawah pinus - tag teman kerja","permalink":"https://www.instagram.com/p/Dah-TGCGkO6/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"CTA tag teman kerja","schedule_mismatch":"Yes","mismatch_note":"Rabu (Educational) tapi konten engagement/promo night picnic","content_age_days":5.2,"maturity":"Insufficient Maturity","views":315,"reach":153,"likes":9,"comments":0,"saves":0,"shares":2,"interactions":11,"calc_interactions":11,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":7.19,"save_rate":0,"share_rate":1.307,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.059,"outlier_flag":"No Outlier"},{"media_id":"18122447881635049","published_date":"2026-05-30","published_time":"18:21","timestamp":"2026-05-30T18:21:00+07:00","day":"Saturday","month_bucket":"Mei","caption":"Camping bareng orang tersayang - Pancar Camp Small Group","permalink":"https://www.instagram.com/p/DY9gAKqif4g/","format":"Carousel","product_type":"FEED","classification":"Weekend Vibes","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Promosi paket + CTA link bio","schedule_mismatch":"Yes","mismatch_note":"Sabtu (Weekend Vibes) tapi konten promosi paket","content_age_days":44.2,"maturity":"Mature","views":618,"reach":326,"likes":8,"comments":0,"saves":0,"shares":1,"interactions":9,"calc_interactions":9,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":2.761,"save_rate":0,"share_rate":0.307,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.896,"outlier_flag":"No Outlier"},{"media_id":"18147983299510653","published_date":"2026-07-03","published_time":"18:00","timestamp":"2026-07-03T18:00:00+07:00","day":"Friday","month_bucket":"Juli (partial)","caption":"POV Jumat sore - Pancar Camp Mandiri BYOG all-in","permalink":"https://www.instagram.com/p/DaVAoXrgYT9/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Conversion","objective_confidence":"High","objective_evidence":"Promosi paket all-in + CTA link bio","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":10.2,"maturity":"Mature","views":264,"reach":110,"likes":9,"comments":0,"saves":0,"shares":0,"interactions":9,"calc_interactions":9,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":8.182,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.4,"outlier_flag":"No Outlier"},{"media_id":"18155799541465864","published_date":"2026-06-05","published_time":"18:06","timestamp":"2026-06-05T18:06:00+07:00","day":"Friday","month_bucket":"Juni","caption":"Pancar Camp Private 2D1N - DM/ketik PRIVATE","permalink":"https://www.instagram.com/p/DZM7BH4Gn06/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Conversion","objective_confidence":"High","objective_evidence":"Promosi paket privat + CTA DM/PRIVATE","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":38.2,"maturity":"Mature","views":547,"reach":269,"likes":12,"comments":0,"saves":0,"shares":0,"interactions":12,"calc_interactions":12,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.461,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":2.033,"outlier_flag":"No Outlier"},{"media_id":"18339352171170404","published_date":"2026-05-09","published_time":"18:00","timestamp":"2026-05-09T18:00:00+07:00","day":"Saturday","month_bucket":"Mei","caption":"Tim kantor butuh recharge - DM/link bio","permalink":"https://www.instagram.com/p/DYHY21ZGmfn/","format":"Carousel","product_type":"FEED","classification":"Weekend Vibes","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Promosi corporate outing + CTA DM/link","schedule_mismatch":"Yes","mismatch_note":"Sabtu (Weekend Vibes) tapi konten promosi corporate","content_age_days":65.2,"maturity":"Mature","views":301,"reach":168,"likes":10,"comments":0,"saves":1,"shares":0,"interactions":11,"calc_interactions":11,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":6.548,"save_rate":0.595,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.792,"outlier_flag":"No Outlier"},{"media_id":"18342210673170746","published_date":"2026-06-03","published_time":"17:15","timestamp":"2026-06-03T17:15:00+07:00","day":"Wednesday","month_bucket":"Juni","caption":"4 poin tanpa sadar - simpan post, tag teman","permalink":"https://www.instagram.com/p/DZHrowlmET8/","format":"Carousel","product_type":"FEED","classification":"Educational","objective":"Education","objective_confidence":"High","objective_evidence":"Tips packing, CTA save & tag","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":40.3,"maturity":"Mature","views":611,"reach":331,"likes":11,"comments":0,"saves":1,"shares":2,"interactions":14,"calc_interactions":14,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.23,"save_rate":0.302,"share_rate":0.604,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.846,"outlier_flag":"No Outlier"},{"media_id":"18351093583300372","published_date":"2026-05-15","published_time":"18:00","timestamp":"2026-05-15T18:00:00+07:00","day":"Friday","month_bucket":"Mei","caption":"Trekking aman anti-ribet - klik link bio","permalink":"https://www.instagram.com/p/DYW1oZomo5V/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Conversion","objective_confidence":"High","objective_evidence":"Promosi trekking + CTA link bio/DM","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":59.2,"maturity":"Mature","views":387,"reach":228,"likes":10,"comments":0,"saves":1,"shares":2,"interactions":13,"calc_interactions":13,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":5.702,"save_rate":0.439,"share_rate":0.877,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.697,"outlier_flag":"No Outlier"},{"media_id":"18525117640074978","published_date":"2026-05-23","published_time":"19:16","timestamp":"2026-05-23T19:16:00+07:00","day":"Saturday","month_bucket":"Mei","caption":"Ngopi vibes - cafe atau nature, tulis di komentar","permalink":"https://www.instagram.com/p/DYrkwLlGr92/","format":"Carousel","product_type":"FEED","classification":"Weekend Vibes","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pilihan cafe/nature di komentar","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":51.2,"maturity":"Mature","views":417,"reach":243,"likes":12,"comments":0,"saves":0,"shares":0,"interactions":12,"calc_interactions":12,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.938,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.716,"outlier_flag":"No Outlier"},{"media_id":"18584113255044260","published_date":"2026-04-25","published_time":"09:20","timestamp":"2026-04-25T09:20:00+07:00","day":"Saturday","month_bucket":"April (partial)","caption":"Nggak usah bingung weekend - swipe inspirasi aktivitas","permalink":"https://www.instagram.com/p/DXiaUysGlGa/","format":"Carousel","product_type":"FEED","classification":"Weekend Vibes","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Inspirasi aktivitas (swipe)","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":79.6,"maturity":"Mature","views":524,"reach":280,"likes":17,"comments":0,"saves":0,"shares":3,"interactions":23,"calc_interactions":20,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":8.214,"save_rate":0,"share_rate":1.071,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.871,"outlier_flag":"No Outlier"},{"media_id":"18589685875038654","published_date":"2026-05-01","published_time":"18:47","timestamp":"2026-05-01T18:47:00+07:00","day":"Friday","month_bucket":"Mei","caption":"Ngecamp dapet apa aja - swipe cari tau","permalink":"https://www.instagram.com/p/DXy37oJmg_-/","format":"Carousel","product_type":"FEED","classification":"Activity Showcase","objective":"Education","objective_confidence":"Medium","objective_evidence":"Penjelasan benefit camping (swipe)","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":73.2,"maturity":"Mature","views":1122,"reach":717,"likes":25,"comments":2,"saves":4,"shares":1,"interactions":33,"calc_interactions":32,"profile_visits":null,"follows":null,"watch_seconds":null,"skip_rate":null,"avg_watch_pct":null,"engagement_rate":4.603,"save_rate":0.558,"share_rate":0.139,"comment_rate":0.279,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.565,"outlier_flag":"No Outlier"},{"media_id":"17878559238486516","published_date":"2026-07-05","published_time":"18:01","timestamp":"2026-07-05T18:01:00+07:00","day":"Sunday","month_bucket":"Juli (partial)","caption":"UGC Spotlight ep.3 - tag foto terbaik untuk direpost","permalink":"https://www.instagram.com/reel/DaaKLCTx0mO/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Engagement","objective_confidence":"High","objective_evidence":"Ajakan tag foto untuk UGC","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":8.2,"maturity":"Mature","views":203,"reach":143,"likes":10,"comments":0,"saves":0,"shares":0,"interactions":10,"calc_interactions":10,"profile_visits":null,"follows":null,"watch_seconds":8,"skip_rate":66.2,"avg_watch_pct":null,"engagement_rate":6.993,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.42,"outlier_flag":"No Outlier"},{"media_id":"17901567297449493","published_date":"2026-06-13","published_time":"18:11","timestamp":"2026-06-13T18:11:00+07:00","day":"Saturday","month_bucket":"Juni","caption":"Nggak nyangka tempat setenang ini dekat Jakarta","permalink":"https://www.instagram.com/reel/DZhh7ZxRP_K/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"Pertanyaan 'siapa yang bakal kamu ajak'","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":30.2,"maturity":"Mature","views":785,"reach":560,"likes":19,"comments":0,"saves":2,"shares":4,"interactions":25,"calc_interactions":25,"profile_visits":null,"follows":null,"watch_seconds":14,"skip_rate":47.4,"avg_watch_pct":null,"engagement_rate":4.464,"save_rate":0.357,"share_rate":0.714,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.402,"outlier_flag":"No Outlier"},{"media_id":"17940000948196997","published_date":"2026-04-06","published_time":"19:25","timestamp":"2026-04-06T19:25:00+07:00","day":"Monday","month_bucket":"April (partial)","caption":"Keseruan Halal Bihalal (versi video)","permalink":"https://www.instagram.com/reel/DWykJuokYq_/","format":"Reels","product_type":"REELS","classification":"Motivation Monday","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Dokumentasi event (video)","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":98.2,"maturity":"Mature","views":638,"reach":506,"likes":18,"comments":2,"saves":1,"shares":1,"interactions":22,"calc_interactions":22,"profile_visits":null,"follows":null,"watch_seconds":8,"skip_rate":56.4,"avg_watch_pct":null,"engagement_rate":4.348,"save_rate":0.198,"share_rate":0.198,"comment_rate":0.395,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.261,"outlier_flag":"No Outlier"},{"media_id":"18089514911456508","published_date":"2026-05-29","published_time":"18:01","timestamp":"2026-05-29T18:01:00+07:00","day":"Friday","month_bucket":"Mei","caption":"Weekend terasa tenang ditemani suasana alam","permalink":"https://www.instagram.com/reel/DY646gmARoV/","format":"Reels","product_type":"REELS","classification":"Activity Showcase","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Mood/vibes weekend, reach-driven","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":45.2,"maturity":"Mature","views":849,"reach":612,"likes":26,"comments":12,"saves":1,"shares":2,"interactions":41,"calc_interactions":41,"profile_visits":null,"follows":null,"watch_seconds":16,"skip_rate":54.1,"avg_watch_pct":null,"engagement_rate":6.699,"save_rate":0.163,"share_rate":0.327,"comment_rate":1.961,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.387,"outlier_flag":"No Outlier"},{"media_id":"18094127153595741","published_date":"2026-05-24","published_time":"18:04","timestamp":"2026-05-24T18:04:00+07:00","day":"Sunday","month_bucket":"Mei","caption":"Nggak usah buru-buru - save untuk healing trip","permalink":"https://www.instagram.com/reel/DYuBLkjRPpr/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Mood healing + CTA save","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight) tapi konten mood/lifestyle, bukan UGC","content_age_days":50.2,"maturity":"Mature","views":538,"reach":414,"likes":15,"comments":3,"saves":0,"shares":3,"interactions":21,"calc_interactions":21,"profile_visits":null,"follows":null,"watch_seconds":12,"skip_rate":69.7,"avg_watch_pct":null,"engagement_rate":5.072,"save_rate":0,"share_rate":0.725,"comment_rate":0.725,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.3,"outlier_flag":"No Outlier"},{"media_id":"18097320116132010","published_date":"2026-05-16","published_time":"18:00","timestamp":"2026-05-16T18:00:00+07:00","day":"Saturday","month_bucket":"Mei","caption":"Pelan-pelan di antara rimbunnya pinus","permalink":"https://www.instagram.com/reel/DYZabjpJ1W6/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Awareness","objective_confidence":"Medium","objective_evidence":"Mood pinus, reach-driven","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":58.2,"maturity":"Mature","views":463,"reach":346,"likes":11,"comments":0,"saves":1,"shares":1,"interactions":16,"calc_interactions":13,"profile_visits":null,"follows":null,"watch_seconds":9,"skip_rate":54.8,"avg_watch_pct":null,"engagement_rate":4.624,"save_rate":0.289,"share_rate":0.289,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.338,"outlier_flag":"No Outlier"},{"media_id":"18101182739135281","published_date":"2026-07-11","published_time":"18:00","timestamp":"2026-07-11T18:00:00+07:00","day":"Saturday","month_bucket":"Juli (partial)","caption":"Ray of light ala Twilight - tag partner hunting foto","permalink":"https://www.instagram.com/reel/DapmANfxduP/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"CTA tag partner hunting foto","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":2.2,"maturity":"Insufficient Maturity","views":233,"reach":174,"likes":6,"comments":0,"saves":0,"shares":0,"interactions":6,"calc_interactions":6,"profile_visits":null,"follows":null,"watch_seconds":5,"skip_rate":71.7,"avg_watch_pct":null,"engagement_rate":3.448,"save_rate":0,"share_rate":0,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.339,"outlier_flag":"No Outlier"},{"media_id":"18103617005030469","published_date":"2026-07-10","published_time":"18:00","timestamp":"2026-07-10T18:00:00+07:00","day":"Friday","month_bucket":"Juli (partial)","caption":"Shinrin-yoku (mandi hutan) - tulis SIAP","permalink":"https://www.instagram.com/reel/DanCL-DphTo/","format":"Reels","product_type":"REELS","classification":"Activity Showcase","objective":"Engagement","objective_confidence":"High","objective_evidence":"CTA tulis SIAP di komentar","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":3.2,"maturity":"Insufficient Maturity","views":330,"reach":226,"likes":7,"comments":2,"saves":0,"shares":2,"interactions":11,"calc_interactions":11,"profile_visits":null,"follows":null,"watch_seconds":7,"skip_rate":67.9,"avg_watch_pct":null,"engagement_rate":4.867,"save_rate":0,"share_rate":0.885,"comment_rate":0.885,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.46,"outlier_flag":"No Outlier"},{"media_id":"18108043825935432","published_date":"2026-05-17","published_time":"18:00","timestamp":"2026-05-17T18:00:00+07:00","day":"Sunday","month_bucket":"Mei","caption":"Outbound team building PT ICI di Bukit Batu Hijau","permalink":"https://www.instagram.com/reel/DYb_Tk8pdJ0/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"High","objective_evidence":"Dokumentasi corporate outbound","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight) tapi dokumentasi corporate, bukan UGC pengunjung","content_age_days":57.2,"maturity":"Mature","views":598,"reach":429,"likes":14,"comments":1,"saves":1,"shares":6,"interactions":23,"calc_interactions":22,"profile_visits":null,"follows":null,"watch_seconds":11,"skip_rate":57.7,"avg_watch_pct":null,"engagement_rate":5.361,"save_rate":0.233,"share_rate":1.399,"comment_rate":0.233,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.394,"outlier_flag":"No Outlier"},{"media_id":"18114026854784559","published_date":"2026-07-04","published_time":"18:01","timestamp":"2026-07-04T18:01:00+07:00","day":"Saturday","month_bucket":"Juli (partial)","caption":"Adu strategi di arena Paintball - booking via WA bio","permalink":"https://www.instagram.com/reel/DaXlWwGR80t/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Promosi paintball + CTA booking WA","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":9.2,"maturity":"Mature","views":358,"reach":232,"likes":12,"comments":3,"saves":0,"shares":1,"interactions":17,"calc_interactions":16,"profile_visits":null,"follows":null,"watch_seconds":8,"skip_rate":72,"avg_watch_pct":null,"engagement_rate":7.328,"save_rate":0,"share_rate":0.431,"comment_rate":1.293,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.543,"outlier_flag":"No Outlier"},{"media_id":"18115267327674822","published_date":"2026-04-21","published_time":"19:47","timestamp":"2026-04-21T19:47:00+07:00","day":"Tuesday","month_bucket":"April (partial)","caption":"Recap SilaTHORahmi 2.0 - komunitas THORS","permalink":"https://www.instagram.com/reel/DXZOrhnkadl/","format":"Reels","product_type":"REELS","classification":"Unscheduled / Perlu Verifikasi","objective":"Awareness","objective_confidence":"High","objective_evidence":"Recap komunitas THORS, reach-driven","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":83.2,"maturity":"Mature","views":946,"reach":720,"likes":59,"comments":8,"saves":0,"shares":2,"interactions":76,"calc_interactions":69,"profile_visits":null,"follows":null,"watch_seconds":12,"skip_rate":50.9,"avg_watch_pct":null,"engagement_rate":10.556,"save_rate":0,"share_rate":0.278,"comment_rate":1.111,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.314,"outlier_flag":"No Outlier"},{"media_id":"18119772475774209","published_date":"2026-06-14","published_time":"18:00","timestamp":"2026-06-14T18:00:00+07:00","day":"Sunday","month_bucket":"Juni","caption":"UGC Spotlight ep.1 - momen favorit @marex_dolan","permalink":"https://www.instagram.com/reel/DZkFgbbJp53/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"UGC repost + CTA tag","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":29.2,"maturity":"Mature","views":567,"reach":321,"likes":16,"comments":0,"saves":0,"shares":1,"interactions":17,"calc_interactions":17,"profile_visits":null,"follows":null,"watch_seconds":5,"skip_rate":55.2,"avg_watch_pct":null,"engagement_rate":5.296,"save_rate":0,"share_rate":0.312,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.766,"outlier_flag":"No Outlier"},{"media_id":"18120988870688198","published_date":"2026-06-28","published_time":"18:00","timestamp":"2026-06-28T18:00:00+07:00","day":"Sunday","month_bucket":"Juni","caption":"UGC Spotlight ep.2 - swipe momen pengunjung","permalink":"https://www.instagram.com/reel/DaIInGhpKVC/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Engagement","objective_confidence":"Medium","objective_evidence":"UGC repost + CTA tag","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":15.2,"maturity":"Mature","views":249,"reach":157,"likes":6,"comments":0,"saves":0,"shares":3,"interactions":9,"calc_interactions":9,"profile_visits":null,"follows":null,"watch_seconds":8,"skip_rate":58.4,"avg_watch_pct":null,"engagement_rate":5.732,"save_rate":0,"share_rate":1.911,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.586,"outlier_flag":"No Outlier"},{"media_id":"18125255569577170","published_date":"2026-06-27","published_time":"18:00","timestamp":"2026-06-27T18:00:00+07:00","day":"Saturday","month_bucket":"Juni","caption":"Satu malam tanpa HP - digital detox","permalink":"https://www.instagram.com/reel/DaFj2VwjXys/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Engagement","objective_confidence":"High","objective_evidence":"Pertanyaan 'kuat gak semalam tanpa HP'","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":16.2,"maturity":"Mature","views":317,"reach":242,"likes":10,"comments":0,"saves":1,"shares":1,"interactions":12,"calc_interactions":12,"profile_visits":null,"follows":null,"watch_seconds":12,"skip_rate":61.1,"avg_watch_pct":null,"engagement_rate":4.959,"save_rate":0.413,"share_rate":0.413,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.31,"outlier_flag":"No Outlier"},{"media_id":"18163220890444006","published_date":"2026-06-08","published_time":"18:01","timestamp":"2026-06-08T18:01:00+07:00","day":"Monday","month_bucket":"Juni","caption":"Hari Senin - skala capek kamu berapa","permalink":"https://www.instagram.com/reel/DZUoyCdjZed/","format":"Reels","product_type":"REELS","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"CTA tulis angka capek di komentar","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":35.2,"maturity":"Mature","views":490,"reach":321,"likes":10,"comments":2,"saves":0,"shares":0,"interactions":12,"calc_interactions":12,"profile_visits":null,"follows":null,"watch_seconds":5,"skip_rate":70.4,"avg_watch_pct":null,"engagement_rate":3.738,"save_rate":0,"share_rate":0,"comment_rate":0.623,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.526,"outlier_flag":"No Outlier"},{"media_id":"18181776322385353","published_date":"2026-05-03","published_time":"18:05","timestamp":"2026-05-03T18:05:00+07:00","day":"Sunday","month_bucket":"Mei","caption":"KESMAS UIN Jakarta trekking bareng","permalink":"https://www.instagram.com/reel/DX38lc0xqoV/","format":"Reels","product_type":"REELS","classification":"UGC Spotlight","objective":"Awareness","objective_confidence":"High","objective_evidence":"Dokumentasi grup besar (UIN)","schedule_mismatch":"Yes","mismatch_note":"Minggu (UGC Spotlight) tapi dokumentasi grup, bukan repost UGC","content_age_days":71.2,"maturity":"Mature","views":485,"reach":357,"likes":14,"comments":0,"saves":0,"shares":9,"interactions":25,"calc_interactions":23,"profile_visits":null,"follows":null,"watch_seconds":12,"skip_rate":60.3,"avg_watch_pct":null,"engagement_rate":7.003,"save_rate":0,"share_rate":2.521,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.359,"outlier_flag":"No Outlier"},{"media_id":"18270166336291519","published_date":"2026-06-22","published_time":"14:31","timestamp":"2026-06-22T14:31:00+07:00","day":"Monday","month_bucket":"Juni","caption":"Reveal logo baru Gunung Pancar - drop satu kata","permalink":"https://www.instagram.com/reel/DZ4T9IlxpqV/","format":"Reels","product_type":"REELS","classification":"Motivation Monday","objective":"Engagement","objective_confidence":"High","objective_evidence":"Milestone + CTA drop satu kata","schedule_mismatch":"Yes","mismatch_note":"Senin (Motivation Monday) tapi konten milestone/brand reveal","content_age_days":21.4,"maturity":"Mature","views":644,"reach":398,"likes":35,"comments":3,"saves":0,"shares":8,"interactions":50,"calc_interactions":46,"profile_visits":null,"follows":null,"watch_seconds":12,"skip_rate":61.4,"avg_watch_pct":null,"engagement_rate":12.563,"save_rate":0,"share_rate":2.01,"comment_rate":0.754,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.618,"outlier_flag":"High Outlier"},{"media_id":"18598116742052755","published_date":"2026-06-06","published_time":"18:00","timestamp":"2026-06-06T18:00:00+07:00","day":"Saturday","month_bucket":"Juni","caption":"Trekking piknik outbound camping paintball - link bio","permalink":"https://www.instagram.com/reel/DZPfKcip8CJ/","format":"Reels","product_type":"REELS","classification":"Weekend Vibes","objective":"Conversion","objective_confidence":"Medium","objective_evidence":"Katalog aktivitas + CTA link bio","schedule_mismatch":"Yes","mismatch_note":null,"content_age_days":37.2,"maturity":"Mature","views":790,"reach":564,"likes":15,"comments":0,"saves":0,"shares":7,"interactions":22,"calc_interactions":22,"profile_visits":null,"follows":null,"watch_seconds":14,"skip_rate":56.7,"avg_watch_pct":null,"engagement_rate":3.901,"save_rate":0,"share_rate":1.241,"comment_rate":0,"follow_rate":null,"profile_visit_rate":null,"views_per_reach":1.401,"outlier_flag":"No Outlier"}],"stories":[{"media_id":"17894294313560232","published_date":"2026-07-13","published_time":"18:20","day":"Monday","format":"Stories","caption":"(Story - 13 Jul)","permalink":null,"story_views":22,"story_reach":18,"story_exits":7,"story_replies":0,"story_shares":0,"taps_forward":11,"taps_back":null}],"stories_note":"Historical Stories data unavailable. Stories were excluded from the 100-day performance ranking."};
+
+/* ============ constants ============ */
+const C = { brown:'#463C36', ivory:'#F4EFE6', green:'#3F5A36', moss:'#8AA07B', gold:'#C8A24B',
+  win:'#3F7D4E', avg:'#C8912B', under:'#B4553F', imm:'#9A9186', nm:'#5E7789', partial:'#7A6394' };
+const CLASS_COLORS = {
+  'Motivation Monday':'#B4553F','Educational':'#3F5A36','Activity Showcase':'#C8A24B',
+  'Weekend Vibes':'#5E7789','UGC Spotlight':'#8AA07B','Unscheduled / Perlu Verifikasi':'#9A9186' };
+const MONTH_ORDER = ['April (partial)','Mei','Juni','Juli (partial)'];
+const THEMES = ['Motivation Monday','Educational','Activity Showcase','Weekend Vibes','UGC Spotlight'];
+
+const nf = new Intl.NumberFormat('id-ID');
+const pf = (v,d=1)=> v==null||isNaN(v) ? 'Tidak tersedia' : new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)+'%';
+const num = v => v==null||isNaN(v) ? 'Tidak tersedia' : nf.format(v);
+const dec = (v,d=2)=> v==null||isNaN(v) ? 'Tidak tersedia' : new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+
+function esc(s){ if(s==null) return ''; const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; }
+function fmtDateID(iso){ try{ const d=new Date(iso); return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'}).format(d);}catch(e){return iso;} }
+function shortCap(s,n=48){ if(!s) return '(tanpa caption)'; return s.length>n ? s.slice(0,n)+'…' : s; }
+
+/* median / percentile helpers (ignore null) */
+function median(arr){ const a=arr.filter(v=>v!=null&&!isNaN(v)).sort((x,y)=>x-y); if(!a.length) return null;
+  const m=Math.floor(a.length/2); return a.length%2 ? a[m] : (a[m-1]+a[m])/2; }
+function quantile(arr,q){ const a=arr.filter(v=>v!=null&&!isNaN(v)).sort((x,y)=>x-y); if(!a.length) return null;
+  const pos=(a.length-1)*q, base=Math.floor(pos), rest=pos-base;
+  return a[base+1]!==undefined ? a[base]+rest*(a[base+1]-a[base]) : a[base]; }
+function percentileRank(v,arr){
+  const a=arr.filter(x=>x!=null&&!isNaN(x));
+  if(v==null||isNaN(v)||a.length<2) return null;
+  const lower=a.filter(x=>x<v).length, equal=a.filter(x=>x===v).length;
+  return (lower+.5*(equal-1))/(a.length-1)*100;
+}
+
+/* ============ status helpers ============ */
+const FEED_FORMATS = ['Single Image','Carousel','Reels'];
+const isMatureFeed = r => FEED_FORMATS.includes(r.format) && r.maturity==='Mature';
+const statusClass = s => { if(!s) return 'Not'; if(s.startsWith('Insufficient')) return 'Insufficient';
+  if(s.startsWith('Not')) return 'Not'; if(s.startsWith('Partial')) return 'Partial'; if(s.startsWith('Excluded')) return 'Excluded'; return s; };
+
+/* records */
+const ALL = SNAP.records;
+const STORIES = SNAP.stories||[];
+
+/* ER-only assessment: compare mature content within the same format. */
+function applyERAssessment(){
+  ALL.forEach(r=>{
+    r.er_percentile=null;
+    if(!isMatureFeed(r)){
+      r.performance_status=r.maturity||'Excluded';
+      return;
+    }
+    const peerER=ALL.filter(x=>isMatureFeed(x)&&x.format===r.format)
+      .map(x=>x.engagement_rate).filter(v=>v!=null&&!isNaN(v));
+    r.er_percentile=percentileRank(r.engagement_rate,peerER);
+    if(r.er_percentile==null) r.performance_status='Not Measurable';
+    else if(r.er_percentile>=75) r.performance_status='Winner';
+    else if(r.er_percentile<=25) r.performance_status='Underperformer';
+    else r.performance_status='Average';
+  });
+}
+applyERAssessment();
+
+/* ============ global filter state ============ */
+const state = { month:'',format:'',cls:'',obj:'',conf:'',status:'',mature:'',mismatch:'',search:'' };
+
+function applyFilters(){
+  const q = state.search.trim().toLowerCase();
+  return ALL.filter(r=>{
+    if(state.month && r.month_bucket!==state.month) return false;
+    if(state.format && r.format!==state.format) return false;
+    if(state.cls && r.classification!==state.cls) return false;
+    if(state.obj && r.objective!==state.obj) return false;
+    if(state.conf && r.objective_confidence!==state.conf) return false;
+    if(state.status && r.performance_status!==state.status) return false;
+    if(state.mature && r.maturity!==state.mature) return false;
+    if(state.mismatch && r.schedule_mismatch!==state.mismatch) return false;
+    if(q && !(r.caption||'').toLowerCase().includes(q) && !(r.published_date||'').includes(q) && !(r.format||'').toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+/* ============ PERFORMANCE SUMMARY ============ */
+function renderSummary(rows){
+  const feed = rows.filter(r=>FEED_FORMATS.includes(r.format));
+  const mature = feed.filter(r=>r.maturity==='Mature');
+  const totalSaves = feed.reduce((s,r)=>s+(r.saves||0),0);
+  const totalShares = feed.reduce((s,r)=>s+(r.shares||0),0);
+  const winners = feed.filter(r=>r.performance_status==='Winner').length;
+  const unders = feed.filter(r=>r.performance_status==='Underperformer').length;
+  // data completeness: fraction of non-null core metric cells
+  const coreFields=['views','reach','likes','comments','saves','shares','interactions'];
+  let filled=0,total=0; feed.forEach(r=>coreFields.forEach(f=>{total++; if(r[f]!=null) filled++;}));
+  const completeness = total? (filled/total*100):0;
+
+  const cards = [
+    ['Total Konten Terbit', num(feed.length), FEED_FORMATS.length+' format feed','accent-brown'],
+    ['Konten Mature', num(mature.length), '≥7 hari penuh','accent-brown'],
+    ['Median Views / Post', num(median(feed.map(r=>r.views))), 'per konten',''],
+    ['Median Reach / Post', num(median(feed.map(r=>r.reach))), 'bukan unique audience total',''],
+    ['Median Engagement Rate', pf(median(feed.map(r=>r.engagement_rate))), 'interactions / reach',''],
+    ['Total Saves', num(totalSaves), 'agregat mutlak','accent-gold'],
+    ['Total Shares', num(totalShares), 'agregat mutlak','accent-gold'],
+    ['Winner', num(winners), 'Engagement Rate ≥P75','accent-win'],
+    ['Underperformer', num(unders), 'Engagement Rate ≤P25','accent-under'],
+    ['Kelengkapan Data', pf(completeness,0), 'sel metrik inti terisi',''],
+  ];
+  document.getElementById('kpiGrid').innerHTML = cards.map(c=>`
+    <div class="kpi ${c[3]}"><div class="k-label">${c[0]}</div><div class="k-val">${c[1]}</div><div class="k-sub">${c[2]}</div></div>`).join('');
+}
+
+/* ============ EXECUTIVE INSIGHTS (data-driven) ============ */
+function buildInsights(){
+  const feed = ALL.filter(r=>FEED_FORMATS.includes(r.format));
+  const mature = feed.filter(r=>r.maturity==='Mature');
+  const byFmt = f => mature.filter(r=>r.format===f);
+  const medReach = f => median(byFmt(f).map(r=>r.reach));
+  // THORS outliers
+  const thors = feed.filter(r=>/THORS|SilaTHORahmi/i.test(r.caption));
+  // monthly ER
+  const erByMonth = m => median(mature.filter(r=>r.month_bucket===m).map(r=>r.engagement_rate));
+  const saveRates = feed.map(r=>r.save_rate).filter(v=>v!=null);
+  const medSave = median(saveRates);
+
+  return [
+    { n:1, title:'Reels adalah mesin jangkauan utama',
+      fact:`Median reach Reels ${num(medReach('Reels'))} vs Carousel ${num(medReach('Carousel'))} vs Single Image ${num(medReach('Single Image'))}.`,
+      interp:'Untuk tujuan awareness, Reels memberi jangkauan organik terbesar per konten.',
+      conf:'High', links: byFmt('Reels').sort((a,b)=>b.reach-a.reach).slice(0,2) },
+    { n:2, title:'Konten kolaborasi komunitas menghasilkan outlier reach',
+      fact:`2 konten THORS mencapai reach ${num(Math.max(...thors.map(r=>r.reach)))} & ${num(thors.map(r=>r.reach).sort((a,b)=>b-a)[1])} — jauh di atas median akun (${num(median(feed.map(r=>r.reach)))}).`,
+      interp:'Efek jaringan tag komunitas/korporat menggandakan distribusi organik.',
+      conf:'High', links: thors },
+    { n:3, title:'Engagement rate menurun sepanjang bulan penuh',
+      fact:`Median ER: April ${pf(erByMonth('April (partial)'))} → Mei ${pf(erByMonth('Mei'))} → Juni ${pf(erByMonth('Juni'))}.`,
+      interp:'Volume posting naik tetapi engagement per konten turun — indikasi kelelahan audiens.',
+      hyp:'Hipotesis: menaikkan porsi konten interaktif dapat memulihkan ER (perlu diuji).',
+      conf:'Medium', links: [] },
+    { n:4, title:'Single Image adalah format terlemah untuk distribusi',
+      fact:`Median reach Single Image ${num(medReach('Single Image'))} (terendah) dan share rate median 0%.`,
+      interp:'Foto statis nyaris tidak dibagikan ulang; nilai distribusi organiknya paling kecil.',
+      conf:'High', links: byFmt('Single Image').sort((a,b)=>a.reach-b.reach).slice(0,2) },
+    { n:5, title:'Save rate hampir nol di seluruh konten',
+      fact:`Median save rate ${pf(medSave)} — mayoritas konten edukasi tidak memicu simpan.`,
+      interp:'Konten edukasi belum dikemas “layak simpan”; peluang besar yang terlewat.',
+      hyp:'Hipotesis: format checklist/infografis dengan CTA simpan eksplisit menaikkan save rate.',
+      conf:'Medium', links: mature.filter(r=>r.objective==='Education').slice(0,2) },
+  ];
+}
+function renderInsights(){
+  const ins = buildInsights();
+  document.getElementById('insightGrid').innerHTML = ins.map(i=>`
+    <div class="insight">
+      <div class="ins-top"><div class="ins-num">${i.n}</div><h4>${esc(i.title)}</h4></div>
+      <div class="ins-meta"><span class="tag fact">Fakta</span><span class="tag conf">Confidence: ${i.conf}</span></div>
+      <div class="fact">${esc(i.fact)}</div>
+      <div><span class="tag interp">Interpretasi</span> <span style="font-size:12.5px">${esc(i.interp)}</span></div>
+      ${i.hyp?`<div><span class="tag hyp">Hipotesis</span> <span style="font-size:12.5px">${esc(i.hyp)}</span></div>`:''}
+      ${i.links&&i.links.length?`<div class="pat-ex">${i.links.map(p=>linkChip(p)).join('')}</div>`:''}
+    </div>`).join('');
+}
+function linkChip(p){
+  if(p.permalink) return `<a class="exlink" href="${esc(p.permalink)}" target="_blank" rel="noopener noreferrer">↗ ${esc(shortCap(p.caption,26))}</a>`;
+  return `<span class="exlink" style="color:var(--muted)">${esc(shortCap(p.caption,26))} (link tidak tersedia)</span>`;
+}
+
+/* ============ CHARTS ============ */
+let charts = {};
+function destroyChart(k){ if(charts[k]){ charts[k].destroy(); delete charts[k]; } }
+const chartFont = { family:'Poppins' };
+const HAS_CHART = (typeof Chart!=='undefined');
+if(HAS_CHART){ Chart.defaults.font.family='Poppins'; Chart.defaults.color='#8A8178'; }
+
+function monthAgg(rows){
+  const feed = rows.filter(r=>FEED_FORMATS.includes(r.format));
+  return MONTH_ORDER.map(m=>{
+    const inM = feed.filter(r=>r.month_bucket===m);
+    const matureM = inM.filter(r=>r.maturity==='Mature');
+    // days in period
+    const days = m==='April (partial)'?25 : m==='Mei'?31 : m==='Juni'?30 : 14;
+    return { m, n:inM.length, mReach:median(inM.map(r=>r.reach)), mViews:median(inM.map(r=>r.views)),
+      mER:median(matureM.map(r=>r.engagement_rate)), freq: inM.length/days,
+      win:inM.filter(r=>r.performance_status==='Winner').length,
+      under:inM.filter(r=>r.performance_status==='Underperformer').length };
+  });
+}
+function renderMonthlyCharts(rows){
+  const A = monthAgg(rows);
+  const labels = A.map(a=>a.m.replace(' (partial)','\n(partial)'));
+  destroyChart('mr'); charts.mr = new Chart(document.getElementById('chMonthReach'),{
+    type:'bar', data:{labels, datasets:[
+      {label:'Median Reach',data:A.map(a=>a.mReach),backgroundColor:C.green,borderRadius:5},
+      {label:'Median Views',data:A.map(a=>a.mViews),backgroundColor:C.moss,borderRadius:5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},
+      tooltip:{callbacks:{afterBody:(it)=>'n = '+A[it[0].dataIndex].n+' konten'}}},
+      scales:{y:{beginAtZero:true,grid:{color:'#EFE9DD'}},x:{grid:{display:false}}}}});
+  destroyChart('me'); charts.me = new Chart(document.getElementById('chMonthER'),{
+    type:'line', data:{labels, datasets:[{label:'Median ER (%)',data:A.map(a=>a.mER),
+      borderColor:C.gold,backgroundColor:'rgba(200,162,75,.15)',fill:true,tension:.35,pointRadius:5,pointBackgroundColor:C.gold}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>'ER '+dec(c.parsed.y)+'%',afterBody:(it)=>'n mature = '+A[it[0].dataIndex].n}}},
+      scales:{y:{beginAtZero:true,grid:{color:'#EFE9DD'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+  destroyChart('mf'); charts.mf = new Chart(document.getElementById('chMonthFreq'),{
+    type:'bar', data:{labels, datasets:[{label:'Post / hari',data:A.map(a=>+a.freq.toFixed(2)),backgroundColor:C.brown,borderRadius:5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{afterBody:(it)=>A[it[0].dataIndex].n+' konten'}}},
+      scales:{y:{beginAtZero:true,grid:{color:'#EFE9DD'}},x:{grid:{display:false}}}}});
+  destroyChart('ms'); charts.ms = new Chart(document.getElementById('chMonthStatus'),{
+    type:'bar', data:{labels, datasets:[
+      {label:'Winner',data:A.map(a=>a.win),backgroundColor:C.win,borderRadius:5},
+      {label:'Underperformer',data:A.map(a=>a.under),backgroundColor:C.under,borderRadius:5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},
+      scales:{y:{beginAtZero:true,grid:{color:'#EFE9DD'}},x:{grid:{display:false}}}}});
+}
+
+function renderFormatChart(rows){
+  const mature = rows.filter(isMatureFeed);
+  const fmts = FEED_FORMATS;
+  const mReach = fmts.map(f=>median(mature.filter(r=>r.format===f).map(r=>r.reach)));
+  const mER = fmts.map(f=>median(mature.filter(r=>r.format===f).map(r=>r.engagement_rate)));
+  destroyChart('fmt'); charts.fmt = new Chart(document.getElementById('chFormat'),{
+    type:'bar', data:{labels:fmts, datasets:[
+      {label:'Median Reach',data:mReach,backgroundColor:C.green,borderRadius:5,yAxisID:'y'},
+      {label:'Median ER (%)',data:mER,backgroundColor:C.gold,borderRadius:5,yAxisID:'y1'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},
+      scales:{y:{beginAtZero:true,position:'left',grid:{color:'#EFE9DD'},title:{display:true,text:'Reach'}},
+        y1:{beginAtZero:true,position:'right',grid:{display:false},ticks:{callback:v=>v+'%'},title:{display:true,text:'ER %'}},
+        x:{grid:{display:false}}}}});
+}
+
+function renderClassChart(rows){
+  const mature = rows.filter(isMatureFeed);
+  const mReach = THEMES.map(c=>median(mature.filter(r=>r.classification===c).map(r=>r.reach)));
+  const mER = THEMES.map(c=>median(mature.filter(r=>r.classification===c).map(r=>r.engagement_rate)));
+  destroyChart('cls'); charts.cls = new Chart(document.getElementById('chClass'),{
+    type:'bar', data:{labels:THEMES, datasets:[
+      {label:'Median Reach',data:mReach,backgroundColor:THEMES.map(t=>CLASS_COLORS[t]),borderRadius:5,yAxisID:'y'},
+      {label:'Median ER (%)',data:mER,backgroundColor:'rgba(70,60,54,.35)',borderRadius:5,yAxisID:'y1'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},
+      scales:{y:{beginAtZero:true,position:'left',grid:{color:'#EFE9DD'},title:{display:true,text:'Reach'}},
+        y1:{beginAtZero:true,position:'right',grid:{display:false},ticks:{callback:v=>v+'%'},title:{display:true,text:'ER %'}},
+        x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+}
+
+function renderScatter(rows){
+  const feed = rows.filter(r=>FEED_FORMATS.includes(r.format) && r.reach!=null && r.engagement_rate!=null);
+  const byClass = {};
+  feed.forEach(r=>{ (byClass[r.classification]=byClass[r.classification]||[]).push(r); });
+  const maxViews = Math.max(...feed.map(r=>r.views||0),1);
+  const datasets = Object.keys(byClass).map(cl=>({
+    label:cl, data:byClass[cl].map(r=>({x:r.reach,y:r.engagement_rate,
+      r:6+((r.views||0)/maxViews)*18, _rec:r})),
+    backgroundColor:(CLASS_COLORS[cl]||'#999')+'cc', borderColor:CLASS_COLORS[cl]||'#999', borderWidth:1.5 }));
+  destroyChart('sc'); charts.sc = new Chart(document.getElementById('chScatter'),{
+    type:'bubble', data:{datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      onClick:(e,els)=>{ if(els.length){ const d=charts.sc.data.datasets[els[0].datasetIndex].data[els[0].index]; openModal(d._rec.media_id);} },
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},
+        tooltip:{callbacks:{label:c=>{const r=c.raw._rec; return [shortCap(r.caption,40), 'Reach '+num(r.reach)+' · ER '+dec(r.y)+'%', r.performance_status];}}}},
+      scales:{x:{title:{display:true,text:'Reach'},grid:{color:'#EFE9DD'}},
+        y:{title:{display:true,text:'Engagement Rate (%)'},grid:{color:'#EFE9DD'},ticks:{callback:v=>v+'%'}}}}});
+}
+
+/* ============ FORMAT TABLE ============ */
+function renderFormatTable(rows){
+  const mature = rows.filter(isMatureFeed);
+  const head = ['Format','n (mature)','Median Reach','P25–P75 Reach','Median ER','Median Save','Median Share'];
+  const body = FEED_FORMATS.map(f=>{
+    const g = mature.filter(r=>r.format===f);
+    const reach = g.map(r=>r.reach);
+    return `<tr><td><b>${f}</b></td><td>${g.length}</td><td>${num(median(reach))}</td>
+      <td>${num(Math.round(quantile(reach,.25)))}–${num(Math.round(quantile(reach,.75)))}</td>
+      <td>${pf(median(g.map(r=>r.engagement_rate)))}</td>
+      <td>${pf(median(g.map(r=>r.save_rate)),2)}</td>
+      <td>${pf(median(g.map(r=>r.share_rate)),2)}</td></tr>`;
+  }).join('');
+  // stories row (excluded)
+  const storyRow = STORIES.length ? `<tr style="opacity:.7"><td><b>Stories</b></td><td colspan="6" style="font-style:italic;color:var(--muted)">Historical Stories data unavailable. Dikecualikan dari ranking 100 hari (n=${STORIES.length}).</td></tr>`:'';
+  const t=document.getElementById('formatTbl');
+  t.querySelector('thead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  t.querySelector('tbody').innerHTML=body+storyRow;
+}
+
+/* ============ CLASSIFICATION TABLE ============ */
+function renderClassTable(rows){
+  const feed = rows.filter(r=>FEED_FORMATS.includes(r.format));
+  const head=['Klasifikasi','Konten','Mature','Median Reach','Median ER','Save','Share','Comment','Winner','Under','P25–P75 Reach'];
+  const allClasses = THEMES.concat(['Unscheduled / Perlu Verifikasi']);
+  const body = allClasses.map(c=>{
+    const g = feed.filter(r=>r.classification===c);
+    const mg = g.filter(r=>r.maturity==='Mature');
+    const reach=mg.map(r=>r.reach);
+    const win=g.filter(r=>r.performance_status==='Winner').length;
+    const und=g.filter(r=>r.performance_status==='Underperformer').length;
+    return `<tr><td><b>${c}</b></td><td>${g.length}</td><td>${mg.length}</td>
+      <td>${num(median(reach))}</td><td>${pf(median(mg.map(r=>r.engagement_rate)))}</td>
+      <td>${pf(median(mg.map(r=>r.save_rate)),2)}</td><td>${pf(median(mg.map(r=>r.share_rate)),2)}</td>
+      <td>${pf(median(mg.map(r=>r.comment_rate)),2)}</td>
+      <td><span class="st Winner">${win}</span></td><td><span class="st Underperformer">${und}</span></td>
+      <td>${reach.length?num(Math.round(quantile(reach,.25)))+'–'+num(Math.round(quantile(reach,.75))):'—'}</td></tr>`;
+  }).join('');
+  const t=document.getElementById('classTbl');
+  t.querySelector('thead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  t.querySelector('tbody').innerHTML=body;
+}
+
+/* ============ OBJECTIVE TABLE ============ */
+function renderObjTable(rows){
+  const mature = rows.filter(isMatureFeed);
+  const objs=['Awareness','Education','Engagement','Conversion'];
+  const head=['Objective','n','Median Reach','Median Views','Median ER','Median Save','Median Share','Median Comment'];
+  const body=objs.map(o=>{
+    const g=mature.filter(r=>r.objective===o);
+    return `<tr><td><b>${o}</b></td><td>${g.length}</td><td>${num(median(g.map(r=>r.reach)))}</td>
+      <td>${num(median(g.map(r=>r.views)))}</td><td>${pf(median(g.map(r=>r.engagement_rate)))}</td>
+      <td>${pf(median(g.map(r=>r.save_rate)),2)}</td><td>${pf(median(g.map(r=>r.share_rate)),2)}</td>
+      <td>${pf(median(g.map(r=>r.comment_rate)),2)}</td></tr>`;
+  }).join('');
+  const t=document.getElementById('objTbl');
+  t.querySelector('thead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  t.querySelector('tbody').innerHTML=body;
+}
+
+/* ============ engagement-rate reasons ============ */
+function winReason(r){
+  const bits=[`ER ${dec(r.engagement_rate)}% (P${r.er_percentile!=null?Math.round(r.er_percentile):'-'})`];
+  if(r.share_rate>0.5) bits.push('share rate tinggi');
+  if(r.comments>=3) bits.push(`${r.comments} komentar`);
+  if(/THORS|outbound|trekking|KESMAS|Halal/i.test(r.caption)) bits.push('konten komunitas/aktivitas');
+  if(/logo baru|reveal/i.test(r.caption)) bits.push('momen milestone + CTA');
+  return bits.slice(0,3).join(' · ');
+}
+function diagReason(r){
+  const bits=[`ER ${dec(r.engagement_rate)}% (P${r.er_percentile!=null?Math.round(r.er_percentile):'-'})`];
+  if(r.reach<median(ALL.filter(x=>x.format===r.format).map(x=>x.reach))) bits.push('Distribusi: reach di bawah median format');
+  if((r.save_rate===0||r.save_rate==null) && r.objective==='Education') bits.push('Value: 0 save pada konten edukasi');
+  if(r.format==='Single Image' && (r.share_rate===0)) bits.push('Distribusi: 0 share (foto statis)');
+  if(/repost|repost 29/i.test(r.caption)) bits.push('Value: konten duplikat/repost');
+  return bits.slice(0,3).join(' · ');
+}
+
+/* ============ TOP / BOTTOM 10 ============ */
+function rankedMature(){
+  // Rank by Engagement Rate percentile within the same format.
+  return ALL.filter(r=>isMatureFeed(r) && ['Winner','Average','Underperformer'].includes(r.performance_status));
+}
+function renderTop(){
+  const pool=rankedMature().slice().sort((a,b)=>(b.er_percentile??-1)-(a.er_percentile??-1)||b.engagement_rate-a.engagement_rate||b.reach-a.reach).slice(0,10);
+  renderRankTable('topTbl',pool,true);
+}
+function renderBottom(){
+  const pool=rankedMature().slice().sort((a,b)=>(a.er_percentile??999)-(b.er_percentile??999)||a.engagement_rate-b.engagement_rate||a.reach-b.reach).slice(0,10);
+  renderRankTable('botTbl',pool,false);
+}
+function renderRankTable(id,pool,isTop){
+  const head=['#','Tgl','Hari','Caption','Format','Klasifikasi','Objective','ER Percentile','Reach','Views','ER','Save','Share','Status',isTop?'Alasan Berhasil':'Diagnosis','Post'];
+  const body=pool.map((r,i)=>`<tr data-id="${r.media_id}">
+    <td><span class="rank-badge ${i<3?'top3':''}">${i+1}</span></td>
+    <td class="nowrap">${fmtDateID(r.timestamp)}</td><td>${r.day}</td>
+    <td class="cap-cell">${r.permalink?`<a href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">${esc(shortCap(r.caption,54))}</a>`:esc(shortCap(r.caption,54))}</td>
+    <td>${r.format}</td><td>${esc(r.classification)}</td><td>${r.objective}</td>
+    <td>${r.er_percentile==null?'—':'P'+Math.round(r.er_percentile)}</td>
+    <td>${num(r.reach)}</td><td>${num(r.views)}</td><td>${pf(r.engagement_rate)}</td>
+    <td>${pf(r.save_rate,2)}</td><td>${pf(r.share_rate,2)}</td>
+    <td><span class="st ${statusClass(r.performance_status)}">${r.performance_status}</span></td>
+    <td class="cap-cell" style="font-size:11.5px">${esc(isTop?winReason(r):diagReason(r))}</td>
+    <td>${openPostBtn(r)}</td></tr>`).join('');
+  const t=document.getElementById(id);
+  t.querySelector('thead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  t.querySelector('tbody').innerHTML=body || '<tr><td colspan="16" class="empty">Tidak ada konten mature.</td></tr>';
+  t.querySelectorAll('tbody tr').forEach(tr=>tr.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; openModal(tr.dataset.id); }));
+}
+function openPostBtn(r){
+  if(r.permalink) return `<a class="openbtn" href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">Buka Post ↗</a>`;
+  return `<span class="openbtn" aria-disabled="true">Link tidak tersedia</span>`;
+}
+
+/* ============ LOWEST CLASS ============ */
+function renderLowClass(){
+  const feed=ALL.filter(r=>FEED_FORMATS.includes(r.format));
+  const scored=THEMES.map(c=>{
+    const g=feed.filter(r=>r.classification===c);
+    const mg=g.filter(r=>r.maturity==='Mature');
+    return {c, n:g.length, mn:mg.length, mReach:median(mg.map(r=>r.reach)), mER:median(mg.map(r=>r.engagement_rate)),
+      p25:quantile(mg.map(r=>r.reach),.25), p75:quantile(mg.map(r=>r.reach),.75),
+      win:g.filter(r=>r.performance_status==='Winner').length, und:g.filter(r=>r.performance_status==='Underperformer').length,
+      objMix:[...new Set(g.map(r=>r.objective))].join(', ')};
+  }).sort((a,b)=>a.mReach-b.mReach);
+  const low=scored[0];
+  document.getElementById('lowClassCard').innerHTML=`
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+      <div style="flex:1;min-width:220px">
+        <div class="sectlabel" style="color:var(--under)">Lowest Relative Performance</div>
+        <h3 style="font-size:22px;margin:4px 0">${low.c}</h3>
+        <p class="muted" style="font-size:12.5px">Dalam jadwal & periode yang dianalisis, klasifikasi ini memiliki median reach relatif terendah. Bukan bukti sebab-akibat — dipengaruhi hari, waktu, format, objective, kualitas kreatif, event, musiman, & sample size.</p>
+      </div>
+      <div class="mmetrics" style="flex:2;min-width:280px;margin:0">
+        <div class="mmetric"><b>Jumlah Post</b><span>${low.n}</span></div>
+        <div class="mmetric"><b>Mature</b><span>${low.mn}</span></div>
+        <div class="mmetric"><b>Median Reach</b><span>${num(low.mReach)}</span></div>
+        <div class="mmetric"><b>P25–P75</b><span style="font-size:12.5px">${num(Math.round(low.p25))}–${num(Math.round(low.p75))}</span></div>
+        <div class="mmetric"><b>Winner Rate</b><span>${pf(low.n?low.win/low.n*100:0,0)}</span></div>
+        <div class="mmetric"><b>Underperf. Rate</b><span>${pf(low.n?low.und/low.n*100:0,0)}</span></div>
+        <div class="mmetric"><b>Objective Mix</b><span style="font-size:11px">${esc(low.objMix)}</span></div>
+        <div class="mmetric"><b>Confidence</b><span style="font-size:13px">Medium</span></div>
+      </div>
+    </div>`;
+}
+
+/* ============ PATTERNS ============ */
+function renderPatterns(){
+  const feed=ALL.filter(r=>isMatureFeed(r));
+  const mk=(pred)=>feed.filter(pred);
+  const win=[
+    {h:'Konten komunitas / kolaborasi', pred:r=>/THORS|outbound|trekking|KESMAS|Halal|PT ICI|corporate/i.test(r.caption)},
+    {h:'Format Reels untuk jangkauan', pred:r=>r.format==='Reels'},
+    {h:'Hook milestone + CTA satu kata', pred:r=>/reveal|logo baru|drop satu kata/i.test(r.caption)},
+    {h:'Carousel edukasi + pertanyaan penutup', pred:r=>r.format==='Carousel'&&/\?|komentar|mana yang/i.test(r.caption)},
+    {h:'Konten dengan share tinggi (dibagikan ulang)', pred:r=>r.share_rate!=null&&r.share_rate>0.5},
+  ];
+  const lose=[
+    {h:'Single Image statis tanpa hook', pred:r=>r.format==='Single Image'&&(r.share_rate===0||r.share_rate==null)},
+    {h:'Caption motivasi generik (Senin)', pred:r=>r.classification==='Motivation Monday'&&r.performance_status==='Underperformer'},
+    {h:'CTA berfriksi tinggi (telepon/DM)', pred:r=>/telepon|hubungi kami|0811|0812|0813/i.test(r.caption)},
+    {h:'Edukasi tanpa alasan menyimpan', pred:r=>r.objective==='Education'&&(r.save_rate===0||r.save_rate==null)},
+    {h:'Konten duplikat / repost', pred:r=>/repost/i.test(r.caption)},
+  ];
+  const html=(arr)=>arr.map(p=>{
+    const g=mk(p.pred); if(!g.length) return '';
+    const med=median(g.map(r=>r.engagement_rate));
+    const ex=g.slice(0,3);
+    return `<div class="pat"><div class="pat-h">${esc(p.h)}</div>
+      <div class="pat-m"><span>${g.length} konten</span><span>Median ER ${pf(med)}</span><span>Confidence: ${g.length>=5?'High':'Medium'}</span></div>
+      <div class="pat-ex">${ex.map(linkChip).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('winPatterns').innerHTML=html(win)||'<p class="empty">—</p>';
+  document.getElementById('losePatterns').innerHTML=html(lose)||'<p class="empty">—</p>';
+}
+
+/* ============ CONTENT EXPLORER ============ */
+const EXP_COLS = [
+  {k:'thumb',t:'',always:true},
+  {k:'published_date',t:'Tanggal',get:r=>fmtDateID(r.timestamp)},
+  {k:'day',t:'Hari'},
+  {k:'caption',t:'Caption',get:r=>r.permalink?`<a href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">${esc(shortCap(r.caption,50))}</a>`:esc(shortCap(r.caption,50)),cls:'cap-cell'},
+  {k:'format',t:'Format'},
+  {k:'classification',t:'Klasifikasi'},
+  {k:'objective',t:'Objective'},
+  {k:'objective_confidence',t:'Conf.'},
+  {k:'content_age_days',t:'Umur (hr)',get:r=>r.content_age_days==null?'—':dec(r.content_age_days,1),num:true},
+  {k:'maturity',t:'Maturity'},
+  {k:'views',t:'Views',get:r=>num(r.views),num:true},
+  {k:'reach',t:'Reach',get:r=>num(r.reach),num:true},
+  {k:'likes',t:'Likes',get:r=>num(r.likes),num:true},
+  {k:'comments',t:'Comments',get:r=>num(r.comments),num:true},
+  {k:'saves',t:'Saves',get:r=>r.saves==null?'Tidak tersedia':num(r.saves),num:true},
+  {k:'shares',t:'Shares',get:r=>num(r.shares),num:true},
+  {k:'interactions',t:'Total Inter.',get:r=>num(r.interactions),num:true},
+  {k:'engagement_rate',t:'ER',get:r=>pf(r.engagement_rate),num:true},
+  {k:'save_rate',t:'Save Rate',get:r=>pf(r.save_rate,2),num:true},
+  {k:'share_rate',t:'Share Rate',get:r=>pf(r.share_rate,2),num:true},
+  {k:'comment_rate',t:'Comment Rate',get:r=>pf(r.comment_rate,2),num:true},
+  {k:'watch_seconds',t:'Watch (dtk)',get:r=>r.watch_seconds==null?'Tidak tersedia':num(r.watch_seconds),num:true},
+  {k:'skip_rate',t:'Skip Rate',get:r=>r.skip_rate==null?'Tidak tersedia':pf(r.skip_rate),num:true},
+  {k:'profile_visits',t:'Profile Visits',get:r=>r.profile_visits==null?'Tidak tersedia':num(r.profile_visits),num:true},
+  {k:'follows',t:'Follows',get:r=>r.follows==null?'Tidak tersedia':num(r.follows),num:true},
+  {k:'er_percentile',t:'ER Percentile',get:r=>r.er_percentile==null?'—':'P'+Math.round(r.er_percentile),num:true},
+  {k:'performance_status',t:'Status',get:r=>`<span class="st ${statusClass(r.performance_status)}">${r.performance_status}</span>`},
+  {k:'outlier_flag',t:'Outlier'},
+  {k:'schedule_mismatch',t:'Mismatch'},
+  {k:'post',t:'Post',get:r=>openPostBtn(r),always:true},
+];
+let expState={ sort:'reach', dir:-1, page:1, per:15, hidden:new Set() };
+
+function expFiltered(){
+  const q=document.getElementById('expSearch').value.trim().toLowerCase();
+  let list=applyFilters();
+  if(q) list=list.filter(r=>(r.caption||'').toLowerCase().includes(q)||(r.published_date||'').includes(q)||(r.format||'').toLowerCase().includes(q)||(r.classification||'').toLowerCase().includes(q));
+  const col=EXP_COLS.find(c=>c.k===expState.sort);
+  list.sort((a,b)=>{ let x=a[expState.sort],y=b[expState.sort];
+    if(x==null)x=col&&col.num?-Infinity:''; if(y==null)y=col&&col.num?-Infinity:'';
+    if(typeof x==='string') return expState.dir*(x.localeCompare(y));
+    return expState.dir*((x-y)); });
+  return list;
+}
+function renderExplorer(){
+  const list=expFiltered();
+  const cols=EXP_COLS.filter(c=>!expState.hidden.has(c.k));
+  const t=document.getElementById('expTbl');
+  t.querySelector('thead').innerHTML='<tr>'+cols.map(c=>{
+    const sortable=c.k!=='thumb'&&c.k!=='post';
+    const cls=sortable?'sortable'+(expState.sort===c.k?(expState.dir<0?' desc':' asc'):''):'';
+    return `<th class="${cls}" data-k="${c.k}">${c.t}</th>`;}).join('')+'</tr>';
+  const totalPages=Math.max(1,Math.ceil(list.length/expState.per));
+  if(expState.page>totalPages)expState.page=totalPages;
+  const start=(expState.page-1)*expState.per;
+  const pageRows=list.slice(start,start+expState.per);
+  t.querySelector('tbody').innerHTML = pageRows.length? pageRows.map(r=>'<tr data-id="'+r.media_id+'">'+cols.map(c=>{
+    if(c.k==='thumb') return `<td><span class="thumbchip">${r.format==='Reels'?'▶':r.format==='Carousel'?'▤':'▣'}</span></td>`;
+    const val=c.get?c.get(r):(r[c.k]==null?'—':esc(r[c.k]));
+    return `<td class="${c.cls||''}">${val}</td>`;
+  }).join('')+'</tr>').join('') : `<tr><td colspan="${cols.length}" class="empty">Tidak ada konten sesuai filter.</td></tr>`;
+  t.querySelectorAll('tbody tr[data-id]').forEach(tr=>tr.addEventListener('click',e=>{ if(e.target.closest('a,button')) return; openModal(tr.dataset.id); }));
+  t.querySelectorAll('th.sortable').forEach(th=>th.addEventListener('click',()=>{
+    const k=th.dataset.k; if(expState.sort===k)expState.dir*=-1; else{expState.sort=k;expState.dir=-1;} renderExplorer();
+  }));
+  document.getElementById('pagerInfo').textContent=`Hal ${expState.page}/${totalPages} · ${list.length} konten`;
+  document.getElementById('prevPage').disabled=expState.page<=1;
+  document.getElementById('nextPage').disabled=expState.page>=totalPages;
+  document.getElementById('expCount').textContent=list.length+' konten (setelah filter)';
+}
+function buildColVis(){
+  const menu=document.getElementById('colvisMenu');
+  menu.innerHTML=EXP_COLS.filter(c=>!c.always&&c.t).map(c=>`<label><input type="checkbox" data-k="${c.k}" ${expState.hidden.has(c.k)?'':'checked'}> ${c.t}</label>`).join('');
+  menu.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
+    if(inp.checked)expState.hidden.delete(inp.dataset.k); else expState.hidden.add(inp.dataset.k); renderExplorer();
+  }));
+}
+
+/* ============ MODAL ============ */
+let lastFocus=null;
+function openModal(id){
+  const r=ALL.find(x=>x.media_id===id); if(!r) return;
+  lastFocus=document.activeElement;
+  document.getElementById('modalTitle').textContent=shortCap(r.caption,70);
+  const metric=(label,val)=>`<div class="mmetric"><b>${label}</b><span>${val}</span></div>`;
+  const benchmarkPeers=ALL.filter(x=>isMatureFeed(x)&&x.format===r.format).length;
+  let body=`
+    <div class="mrow">
+      <span class="st ${statusClass(r.performance_status)}">${r.performance_status}</span>
+      <span class="tag conf">${r.format}</span>
+      <span class="tag fact">${esc(r.classification)}</span>
+      <span class="tag interp">${r.objective} · ${r.objective_confidence}</span>
+      ${r.outlier_flag!=='No Outlier'?`<span class="tag hyp">${r.outlier_flag}</span>`:''}
+      ${r.schedule_mismatch==='Yes'?`<span class="tag hyp">Schedule Mismatch</span>`:''}
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">${fmtDateID(r.timestamp)} · ${r.published_time} WIB · Umur ${r.content_age_days==null?'—':dec(r.content_age_days,1)} hari · ${r.maturity}</div>
+    <div style="font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-bottom:6px">${esc(r.caption)}</div>
+    <div class="msection-t">Metrik Inti</div>
+    <div class="mmetrics">
+      ${metric('Reach',num(r.reach))}${metric('Views',num(r.views))}${metric('Likes',num(r.likes))}
+      ${metric('Comments',num(r.comments))}${metric('Saves',r.saves==null?'Tidak tersedia':num(r.saves))}${metric('Shares',num(r.shares))}
+      ${metric('Total Interactions',num(r.interactions))}
+    </div>
+    <div class="msection-t">Metrik Turunan</div>
+    <div class="mmetrics">
+      ${metric('Engagement Rate',pf(r.engagement_rate))}${metric('Save Rate',pf(r.save_rate,2))}${metric('Share Rate',pf(r.share_rate,2))}
+      ${metric('Comment Rate',pf(r.comment_rate,2))}${metric('Views/Reach',dec(r.views_per_reach,2))}
+      ${metric('Profile Visits',r.profile_visits==null?'Tidak tersedia':num(r.profile_visits))}
+      ${metric('Follows',r.follows==null?'Tidak tersedia':num(r.follows))}
+      ${r.format==='Reels'?metric('Avg Watch',r.watch_seconds==null?'Tidak tersedia':r.watch_seconds+' dtk'):''}
+      ${r.format==='Reels'?metric('Skip Rate',r.skip_rate==null?'Tidak tersedia':pf(r.skip_rate)):''}
+    </div>
+    <div class="msection-t">Benchmark & Status</div>
+    <div class="mmetrics">
+      ${metric('Engagement Rate',pf(r.engagement_rate))}
+      ${metric('ER Percentile',r.er_percentile==null?'—':'P'+Math.round(r.er_percentile))}
+      ${metric('Benchmark n',benchmarkPeers)}
+    </div>`;
+  if(r.format==='Reels') body+=`<div class="mnote">Video duration unavailable → Average Watch Percentage tidak dihitung. Hanya watch time absolut & skip rate yang dilaporkan.</div>`;
+  if(r.mismatch_note) body+=`<div class="mnote">Schedule–Content Mismatch: ${esc(r.mismatch_note)}</div>`;
+  body+=`<div class="msection-t">Alasan Performa</div><div style="font-size:12.5px">${esc(r.performance_status==='Winner'?winReason(r):r.performance_status==='Underperformer'?diagReason(r):'Engagement Rate berada di rentang tengah P25–P75 dalam format yang sama.')}</div>`;
+  body+=`<div style="margin-top:16px">${r.permalink?`<a class="btn" href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">Buka Post di Instagram ↗</a>`:'<span class="openbtn" aria-disabled="true">Link tidak tersedia</span>'}</div>`;
+  document.getElementById('modalBody').innerHTML=body;
+  const mb=document.getElementById('modalBack'); mb.classList.add('open');
+  document.getElementById('modalClose').focus();
+}
+function closeModal(){ document.getElementById('modalBack').classList.remove('open'); if(lastFocus)lastFocus.focus(); }
+
+/* ============ DATA QUALITY ============ */
+function renderDQ(){
+  const feed=ALL.filter(r=>FEED_FORMATS.includes(r.format));
+  const missing=f=>feed.filter(r=>r[f]==null).length;
+  const dupIds=(()=>{const s={};ALL.forEach(r=>s[r.media_id]=(s[r.media_id]||0)+1);return Object.values(s).filter(v=>v>1).length;})();
+  const missingURL=ALL.filter(r=>!r.permalink&&r.format!=='Stories').length;
+  const interDiff=feed.filter(r=>r.calc_interactions!=null&&r.interactions!=null&&Math.abs(r.calc_interactions-r.interactions)>2).length;
+  const dq=[
+    {h:'Metrik Tersedia', items:[['Reach, Views, Likes, Comments, Shares, Interactions','avail'],['Saves (unique / carousel album)','avail'],['Reels: watch time & skip rate','avail'],['Profile visits & follows (Single Image saja)','avail']]},
+    {h:'Metrik Tidak Tersedia', items:[['Durasi Reels → Avg Watch % tak dihitung','navail'],['Profile visits/follows untuk Carousel & Reels','navail'],['Bio link clicks per-post','navail'],['Reposts per-post','navail']]},
+    {h:'Missing Value (dipertahankan null)', items:[
+      ['Saves null: '+missing('saves')+' konten',''],['Profile visits null: '+missing('profile_visits')+' konten',''],
+      ['Follows null: '+missing('follows')+' konten',''],['Watch time null: '+missing('watch_seconds')+' konten','']]},
+    {h:'Integritas', items:[['Duplicate Media ID: '+dupIds,dupIds?'navail':'avail'],['Missing Post URL: '+missingURL,missingURL?'navail':'avail'],
+      ['Total vs Calculated Interactions ≠: '+interDiff+' konten',''],['Stories historis: hanya '+STORIES.length+' tersedia','navail']]},
+    {h:'Cakupan & Snapshot', items:[['Partial day: 14 Juli (dikecualikan ranking)',''],['Immature (<7 hari): '+ALL.filter(r=>r.maturity==='Insufficient Maturity').length+' konten',''],
+      ['Diambil: '+SNAP.meta.data_extraction_timestamp,''],['Timezone query: Asia/Jakarta','avail']]},
+  ];
+  document.getElementById('dqGrid').innerHTML=dq.map(d=>`<div class="dq"><h4>${d.h}</h4><ul>${d.items.map(it=>`<li class="${it[1]}">${esc(it[0])}</li>`).join('')}</ul></div>`).join('');
+}
+
+/* ============ METHODOLOGY ============ */
+function renderMethod(){
+  const M=[
+    ['Rumus metrik turunan','Engagement Rate = Total Interactions ÷ Reach × 100%. Save/Share/Comment/Follow/Profile-Visit Rate = metrik ÷ Reach × 100%. Views per Reached Account = Views ÷ Reach. Pembagian dilewati bila denominator kosong/nol. Total Interactions resmi dipakai; Calculated Interactions (Likes+Comments+Saves+Shares) hanya untuk validasi.'],
+    ['Content maturity','Mature = terbit ≥7 hari penuh (hingga akhir hari data lengkap 13 Juli). Insufficient Maturity = <7 hari. Partial Day = terbit 14 Juli (hari pengambilan belum selesai). Immature & partial tetap tampil di Explorer tapi dikecualikan dari Top/Bottom 10 dan status Winner/Underperformer.'],
+    ['Winner & Underperformer','Status hanya memakai Engagement Rate dan dibandingkan dalam FORMAT yang sama. Winner = ER di P75 ke atas; Underperformer = ER di P25 ke bawah; sisanya Average. Tidak ada target KPI dalam penilaian ini.'],
+    ['Outlier (IQR)','Outlier Flag pakai metode IQR pada Engagement Rate per format: High/Low Outlier bila di luar Q1−1.5·IQR … Q3+1.5·IQR. Outlier bukan status performa utama.'],
+    ['Objective sebagai konteks','Objective tetap ditampilkan untuk membantu membaca tujuan konten, tetapi tidak menentukan status Winner atau Underperformer.'],
+    ['Klasifikasi berdasarkan hari','Klasifikasi utama dari HARI publikasi (Asia/Jakarta): Senin=Motivation Monday, Rabu=Educational, Jumat=Activity Showcase, Sabtu=Weekend Vibes, Minggu=UGC Spotlight, Selasa/Kamis=Unscheduled. Caption hanya memvalidasi kesesuaian tema (Schedule–Content Mismatch).'],
+    ['Partial month','April (6–30) & Juli (1–14) adalah partial month → perbandingan pakai median per-post & rata-rata post/hari, bukan total mentah. Sample size (n) ditampilkan.'],
+    ['Keterbatasan atribusi','Performa dipengaruhi hari, waktu, format, objective, kualitas kreatif, distribusi berbayar, event, musiman & sample size. Klasifikasi terikat hari sehingga klaim kausal dihindari — gunakan "lowest relative performance".'],
+    ['Static snapshot','Dashboard menampilkan snapshot statis; tidak live-update. Angka berasal dari Instagram Insights via Supermetrics pada waktu pengambilan yang tercantum di header.'],
+  ];
+  document.getElementById('methodBox').innerHTML=M.map(m=>`<details class="method"><summary>${m[0]}</summary><div class="mbody">${esc(m[1])}</div></details>`).join('');
+}
+
+/* ============ RECOMMENDATIONS ============ */
+function renderRecs(){
+  const cols=[
+    ['stop','STOP',['Single Image statis tanpa aktivitas/CTA','Caption motivasi generik hari Senin','Repost konten identik dalam <30 hari','CTA telepon/DM sebagai ajakan utama']],
+    ['cont','CONTINUE',['Reels aktivitas & komunitas (mesin reach)','Kolaborasi + tag komunitas/perusahaan','Carousel edukasi + pertanyaan penutup','Hook milestone + CTA satu kata']],
+    ['start','START',['Kemas edukasi "layak simpan" (checklist)','Reel hook 3 detik pertama, tempo cepat','Rotasi tema — kurangi porsi Senin','CTA share ("kirim ke teman campingmu")']],
+  ];
+  document.getElementById('recGrid').innerHTML=cols.map(c=>`<div class="rec-col ${c[0]}"><div class="rc-head">${c[1]}</div><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const exps=[
+    ['A/B Hook Reels','Hipotesis: hook 3 detik menurunkan skip rate & menaikkan reach.','Reels','Activity Showcase / Weekend Vibes','Skip Rate & Reach','Skip rate <50% (kini median 59%)','21 hari','≥6 Reels/varian','Skala pola hook cepat ke semua Reels','Kembali evaluasi struktur hook'],
+    ['Carousel "Save-bait"','Hipotesis: checklist + CTA simpan eksplisit menaikkan save rate.','Carousel','Educational','Save Rate','Median save rate >1% (kini ~0%)','30 hari','≥5 Carousel edukasi','Jadikan template edukasi tetap','Uji ulang format value/angle'],
+    ['Seri UGC berjadwal','Hipotesis: cadence mingguan tetap menstabilkan reach seri UGC.','Reels / Carousel','UGC Spotlight','Reach & Engagement Rate','Reach seri ≥ median akun konsisten 4 minggu','28 hari','4 episode berturut','Kunci slot mingguan tetap','Revisi format & CTA tag'],
+    ['Kolaborasi komunitas rutin','Hipotesis: 1 recap komunitas/korporat per bulan mereplikasi efek reach THORS.','Reels / Carousel','Activity Showcase','Reach','≥1 konten menembus 2× median reach','90 hari','≥3 kolaborasi','Formalkan program kolaborasi','Tinjau proses tagging & distribusi'],
+    ['CTA share-driven','Hipotesis: CTA "kirim ke teman" mengungguli "komen di bawah" pada reach.','Single Image / Carousel','Weekend Vibes','Share Rate & Reach','Share rate >0,5% pada varian share-CTA','21 hari','≥6 konten/varian','Terapkan CTA share sebagai default','Kembali ke CTA komentar'],
+  ];
+  document.getElementById('expGrid').innerHTML=exps.map((e,i)=>`
+    <div class="exp-card"><div class="ec-head"><div class="ec-num">${i+1}</div><div class="ec-title">${esc(e[0])}</div></div>
+      <div class="exp-body">
+        <div class="ecell" style="grid-column:1/-1"><b>Hypothesis</b>${esc(e[1])}</div>
+        <div class="ecell"><b>Format</b>${esc(e[2])}</div><div class="ecell"><b>Klasifikasi</b>${esc(e[3])}</div>
+        <div class="ecell"><b>Metric Utama</b>${esc(e[4])}</div><div class="ecell"><b>Target</b>${esc(e[5])}</div>
+        <div class="ecell"><b>Durasi</b>${esc(e[6])}</div><div class="ecell"><b>Min. Sample</b>${esc(e[7])}</div>
+        <div class="ecell"><b>Jika Berhasil</b>${esc(e[8])}</div><div class="ecell"><b>Jika Gagal</b>${esc(e[9])}</div>
+      </div></div>`).join('');
+}
+
+/* ============ CSV EXPORT (follows filter) ============ */
+function exportCSV(){
+  const rows=applyFilters();
+  const cols=['media_id','published_date','published_time','day','month_bucket','format','classification','objective','objective_confidence','schedule_mismatch','maturity','content_age_days','views','reach','likes','comments','saves','shares','interactions','engagement_rate','er_percentile','save_rate','share_rate','comment_rate','follow_rate','profile_visit_rate','views_per_reach','watch_seconds','skip_rate','profile_visits','follows','performance_status','outlier_flag','permalink'];
+  const head=cols.join(',');
+  const esc2=v=>{ if(v==null)return''; const s=String(v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const lines=rows.map(r=>cols.map(c=>esc2(r[c])).join(','));
+  const csv='\ufeff'+head+'\n'+lines.join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='audit-konten-ig-gunungpancar_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ============ FILTER WIRING ============ */
+function fillSelect(id,vals){ const s=document.getElementById(id); vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);}); }
+function initFilters(){
+  fillSelect('fMonth',MONTH_ORDER.filter(m=>ALL.some(r=>r.month_bucket===m)));
+  fillSelect('fFormat',[...new Set(ALL.map(r=>r.format))]);
+  fillSelect('fClass',[...new Set(ALL.map(r=>r.classification))]);
+  fillSelect('fObj',[...new Set(ALL.map(r=>r.objective))]);
+  fillSelect('fConf',['High','Medium','Low']);
+  fillSelect('fStatus',[...new Set(ALL.map(r=>r.performance_status))]);
+  fillSelect('fMature',[...new Set(ALL.map(r=>r.maturity))]);
+  const map={fMonth:'month',fFormat:'format',fClass:'cls',fObj:'obj',fConf:'conf',fStatus:'status',fMature:'mature',fMismatch:'mismatch'};
+  Object.keys(map).forEach(id=>document.getElementById(id).addEventListener('change',e=>{state[map[id]]=e.target.value;refresh();}));
+  document.getElementById('fSearch').addEventListener('input',e=>{state.search=e.target.value;refresh();});
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    Object.keys(state).forEach(k=>state[k]='');
+    ['fMonth','fFormat','fClass','fObj','fConf','fStatus','fMature','fMismatch'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fSearch').value=''; refresh();
+  });
+}
+
+/* ============ REFRESH (filter-driven views) ============ */
+function refresh(){
+  const rows=applyFilters();
+  document.getElementById('filterCount').textContent=rows.length+' konten';
+  const safe=(fn,label)=>{ try{ fn(); }catch(e){ console.error(label,e); showErr('Sebagian tampilan gagal dimuat ('+label+'): '+e.message); } };
+  safe(()=>renderSummary(rows),'Ringkasan Performa');
+  safe(()=>renderFormatTable(rows),'Tabel Format');
+  safe(()=>renderClassTable(rows),'Tabel Klasifikasi');
+  safe(()=>renderObjTable(rows),'Tabel Objective');
+  safe(()=>renderExplorer(),'Content Explorer');
+  if(HAS_CHART){
+    safe(()=>renderMonthlyCharts(rows),'Chart Bulanan');
+    safe(()=>renderFormatChart(rows),'Chart Format');
+    safe(()=>renderClassChart(rows),'Chart Klasifikasi');
+    safe(()=>renderScatter(rows),'Scatter');
+  } else {
+    document.querySelectorAll('.chart-canvas-wrap').forEach(w=>{ if(!w.dataset.msg){ w.innerHTML='<div class="empty">Grafik memerlukan Chart.js (CDN). Data & tabel tetap tersedia di atas/bawah.</div>'; w.dataset.msg='1'; } });
+  }
+}
+function showErr(msg){ const b=document.getElementById('errBanner'); b.textContent=msg; b.style.display='block'; }
+
+/* ============ INIT ============ */
+function init(){
+  if(typeof Chart==='undefined'){ showErr('Grafik tidak dapat dimuat (Chart.js CDN terblokir di lingkungan ini). Semua tabel, ringkasan, filter, dan Content Explorer tetap berfungsi penuh. Di GitHub Pages grafik akan tampil normal.'); }
+  // header meta
+  document.getElementById('acctName').textContent=SNAP.meta.account_name;
+  document.getElementById('mPeriod').textContent=fmtDateID(SNAP.meta.period_start)+' – '+fmtDateID(SNAP.meta.period_end);
+  document.getElementById('mDays').textContent='±'+SNAP.meta.audit_days+' hari (bukan 3 bulan kalender)';
+  document.getElementById('mUpdated').textContent=fmtDateID(SNAP.meta.data_extraction_timestamp)+' (WIB)';
+  // static sections (not filter-driven)
+  renderInsights(); renderTop(); renderBottom(); renderLowClass(); renderPatterns();
+  renderDQ(); renderMethod(); renderRecs();
+  initFilters(); buildColVis();
+  // explorer controls
+  document.getElementById('expSearch').addEventListener('input',()=>{expState.page=1;renderExplorer();});
+  document.getElementById('prevPage').addEventListener('click',()=>{if(expState.page>1){expState.page--;renderExplorer();}});
+  document.getElementById('nextPage').addEventListener('click',()=>{expState.page++;renderExplorer();});
+  document.getElementById('colvisBtn').addEventListener('click',()=>{const m=document.getElementById('colvisMenu');const o=m.classList.toggle('open');document.getElementById('colvisBtn').setAttribute('aria-expanded',o);});
+  document.addEventListener('click',e=>{ if(!e.target.closest('.colvis')) document.getElementById('colvisMenu').classList.remove('open'); });
+  // buttons
+  document.getElementById('exportBtn').addEventListener('click',exportCSV);
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  refresh();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
