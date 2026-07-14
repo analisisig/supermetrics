@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -57,6 +58,18 @@ section.panel{background:transparent;margin-bottom:34px;scroll-margin-top:20px}
 .panel-head .sub{font-size:12.5px;color:var(--muted)}
 .sectlabel{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px}
 
+/* plain-language percentile guide, shown above every section that uses P terms */
+.percentile-guide{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(242,246,239,.96));border:1px solid rgba(63,90,54,.24);border-left:5px solid var(--green);border-radius:12px;padding:16px 18px;margin:0 0 16px;box-shadow:var(--shadow);font-size:12.5px;line-height:1.6}
+.percentile-guide-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:11px}
+.percentile-guide-icon{width:34px;height:34px;flex:none;border-radius:9px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 'Helvetica Neue',Arial,sans-serif}
+.percentile-guide h3{font-size:14.5px;margin:0 0 3px;color:var(--green)}
+.percentile-guide p{margin:0;color:#5f574f}
+.percentile-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.percentile-guide-item{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:#5f574f}
+.percentile-guide-item>b{display:block;color:var(--brown);font-size:12px;margin-bottom:2px}
+.percentile-guide-note{padding-top:9px;border-top:1px solid rgba(63,90,54,.18);font-size:11.8px;color:var(--muted)}
+.percentile-guide.compact{margin:8px 0 14px;padding:14px}
+
 /* filters */
 .filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:28px}
 .filters-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
@@ -84,12 +97,14 @@ section.panel{background:transparent;margin-bottom:34px;scroll-margin-top:20px}
 
 /* cards / generic */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+.grid2>*,.grid3>*{min-width:0}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);min-width:0;max-width:100%;overflow:hidden}
 .chart-box h3{font-size:14px;margin-bottom:4px}
 .chart-box .chint{font-size:11.5px;color:var(--muted);margin-bottom:12px}
-.chart-canvas-wrap{position:relative;height:300px}
+.chart-canvas-wrap{position:relative;width:100%;min-width:0;max-width:100%;height:300px;overflow:hidden}
+.chart-canvas-wrap canvas{display:block;width:100% !important;max-width:100% !important;height:100% !important}
 
 /* insights */
 .insight{background:var(--card);border:1px solid var(--line);border-left:none;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
@@ -250,22 +265,27 @@ footer.foot{background:var(--brown);color:#D8CFBF;padding:26px 0;font-size:12px;
 footer.foot b{color:#fff}
 
 @media(max-width:900px){
-  .grid2{grid-template-columns:1fr}
-  .grid3{grid-template-columns:1fr}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
   .ugc-layout{grid-template-columns:1fr}
 }
 @media(max-width:768px){
   .wrap{padding:0 16px}
   .brandblock h1{font-size:21px}
   .kpigrid{grid-template-columns:repeat(2,1fr)}
+  .chart-box{padding:16px 12px}
+  .chart-canvas-wrap{height:260px !important}
   .report-shell{padding:16px}
   .report-kpis{grid-template-columns:1fr}
+  .percentile-guide-grid{grid-template-columns:1fr}
+  .percentile-guide{padding:14px}
   .modal-back{padding:0}
   .modal{border-radius:0;min-height:100vh}
   .modal-head{border-radius:0}
 }
 @media(max-width:480px){
   .kpigrid{grid-template-columns:1fr}
+  .chart-canvas-wrap{height:245px !important}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
@@ -598,6 +618,40 @@ function percentileRank(v,arr){
   if(v==null||isNaN(v)||a.length<2) return null;
   const lower=a.filter(x=>x<v).length, equal=a.filter(x=>x===v).length;
   return (lower+.5*(equal-1))/(a.length-1)*100;
+}
+
+/* Explain P terms consistently wherever they appear in the rendered audit. */
+function percentileGuideHTML(extraClass=''){
+  return `<aside class="percentile-guide ${extraClass}" role="note" aria-label="Cara membaca istilah P atau persentil">
+    <div class="percentile-guide-head">
+      <span class="percentile-guide-icon" aria-hidden="true">P</span>
+      <div>
+        <h3>Cara membaca istilah “P” (persentil)</h3>
+        <p><b>P menunjukkan posisi relatif, bukan nilai Engagement Rate.</b> Untuk status performa, setiap konten mature dibandingkan hanya dengan konten berformat sama—Single Image dengan Single Image, Carousel dengan Carousel, dan Reels dengan Reels.</p>
+      </div>
+    </div>
+    <div class="percentile-guide-grid">
+      <div class="percentile-guide-item"><b>P25 atau lebih rendah</b>Masuk kelompok 25% terbawah dalam formatnya dan dikategorikan <b>Underperformer</b>.</div>
+      <div class="percentile-guide-item"><b>Di antara P25 dan P75</b>Masuk kelompok tengah yang berisi sekitar 50% konten dan dikategorikan <b>Average</b>.</div>
+      <div class="percentile-guide-item"><b>P75 atau lebih tinggi</b>Masuk kelompok 25% teratas dalam formatnya dan dikategorikan <b>Winner</b>.</div>
+    </div>
+    <p><b>Contoh:</b> P80 berarti Engagement Rate konten tersebut lebih tinggi daripada sekitar 80% konten pembanding berformat sama. P50 adalah posisi tengah atau median.</p>
+    <p class="percentile-guide-note"><b>Bedakan dua penggunaan:</b> kode seperti P80 pada satu konten menunjukkan peringkat ER. Sementara “P25–P75 Reach” menunjukkan rentang nilai reach yang memuat 50% bagian tengah data pada kelompok di section tersebut. Persentil adalah alat pembanding relatif, bukan target KPI dan bukan bukti sebab-akibat.</p>
+  </aside>`;
+}
+function attachPercentileGuides(){
+  document.querySelectorAll('section.panel').forEach(section=>{
+    const copy=section.cloneNode(true);
+    copy.querySelectorAll('.percentile-guide').forEach(el=>el.remove());
+    const usesP=/\bP\d{1,3}\b|P25\s*[–-]\s*P75|ER\s+Percentile/i.test(copy.textContent||'');
+    const existing=Array.from(section.children).find(el=>el.classList&&el.classList.contains('percentile-guide'));
+    if(usesP&&!existing){
+      const head=section.querySelector('.panel-head');
+      if(head) head.insertAdjacentHTML('afterend',percentileGuideHTML());
+    }else if(!usesP&&existing){
+      existing.remove();
+    }
+  });
 }
 
 /* ============ status helpers ============ */
@@ -1119,6 +1173,7 @@ function openModal(id){
       ${r.format==='Reels'?metric('Avg Watch',r.watch_seconds==null?'Tidak tersedia':r.watch_seconds+' dtk'):''}
       ${r.format==='Reels'?metric('Skip Rate',r.skip_rate==null?'Tidak tersedia':pf(r.skip_rate)):''}
     </div>
+    ${percentileGuideHTML('compact')}
     <div class="msection-t">Benchmark & Status</div>
     <div class="mmetrics">
       ${metric('Engagement Rate',pf(r.engagement_rate))}
@@ -1250,6 +1305,7 @@ function refresh(){
   } else {
     document.querySelectorAll('.chart-canvas-wrap').forEach(w=>{ if(!w.dataset.msg){ w.innerHTML='<div class="empty">Grafik memerlukan Chart.js (CDN). Data & tabel tetap tersedia di atas/bawah.</div>'; w.dataset.msg='1'; } });
   }
+  attachPercentileGuides();
 }
 function showErr(msg){ const b=document.getElementById('errBanner'); b.textContent=msg; b.style.display='block'; }
 
